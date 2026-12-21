@@ -1,5 +1,5 @@
 const CONTACT_API_URL =
-  'https://missaemteresina.com.br/api/contatos/';
+  'https://api.missaemteresina.com.br/api/contatos/';
 
 const REQUEST_TIMEOUT = 15000;
 

@@ -1,5 +1,5 @@
 const SANTO_DO_DIA_API_URL =
-  'https://missaemteresina.com.br/api/santo-do-dia/';
+  'https://api.missaemteresina.com.br/api/santo-do-dia/';
 
 const REQUEST_TIMEOUT = 15000;
 

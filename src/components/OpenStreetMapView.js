@@ -948,7 +948,7 @@ const OpenStreetMapView =
             source={{
               html: LEAFLET_HTML,
               baseUrl:
-                'https://missaemteresina.com.br',
+                'https://api.missaemteresina.com.br',
             }}
             originWhitelist={['*']}
             onMessage={handleMessage}

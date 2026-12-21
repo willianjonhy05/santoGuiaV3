@@ -1,5 +1,5 @@
 const API_BASE_URL =
-  'https://missaemteresina.com.br/api';
+  'https://api.missaemteresina.com.br/api';
 
 const REQUEST_TIMEOUT = 15000;
 
