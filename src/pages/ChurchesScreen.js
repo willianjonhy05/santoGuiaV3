@@ -3,15 +3,13 @@ import {
   useEffect,
   useRef,
   useState,
-} from 'react';
+  } from 'react';
 
 import {
-  ActivityIndicator,
   FlatList,
   Pressable,
   RefreshControl,
   StyleSheet,
-  Text,
   View,
 } from 'react-native';
 
@@ -38,8 +36,18 @@ import {
 
 import {
   COLORS,
+  RADIUS,
+  SHADOWS,
   SPACING,
+  TYPOGRAPHY,
 } from '../constants/theme';
+import Text from '../components/AppText';
+import {
+  EmptyState,
+  ErrorState,
+  InlineLoading,
+  LoadingState,
+} from '../components/ScreenState';
 
 export default function ChurchesScreen({
   navigation,
@@ -370,6 +378,8 @@ export default function ChurchesScreen({
           'unavailable' ? (
           <Pressable
             onPress={retryLocation}
+            accessibilityRole="button"
+            accessibilityLabel="Ativar localização para ordenar as igrejas pela distância"
             style={({ pressed }) => [
               styles.locationNotice,
               pressed &&
@@ -475,94 +485,31 @@ export default function ChurchesScreen({
         }
         onEndReachedThreshold={0.35}
         ListEmptyComponent={
-          loading ? (
-            <View style={styles.state}>
-              <ActivityIndicator
-                size="large"
-                color={COLORS.primary}
+          <View style={styles.state}>
+            {loading ? (
+              <LoadingState
+                label="Carregando igrejas..."
+                cards={3}
               />
-
-              <Text
-                style={styles.stateText}
-              >
-                Carregando igrejas...
-              </Text>
-            </View>
-          ) : error ? (
-            <View style={styles.state}>
-              <Ionicons
-                name="alert-circle-outline"
-                size={45}
-                color={COLORS.primary}
+            ) : error ? (
+              <ErrorState
+                icon="alert-circle-outline"
+                title="Não foi possível carregar"
+                message={error}
+                onRetry={() => loadFirstPage()}
               />
-
-              <Text
-                style={styles.stateTitle}
-              >
-                Não foi possível carregar
-              </Text>
-
-              <Text
-                style={styles.stateText}
-              >
-                {error}
-              </Text>
-
-              <Pressable
-                onPress={() =>
-                  loadFirstPage()
-                }
-                style={({ pressed }) => [
-                  styles.retryButton,
-                  pressed &&
-                  styles.pressed,
-                ]}
-              >
-                <Text
-                  style={
-                    styles.retryButtonText
-                  }
-                >
-                  Tentar novamente
-                </Text>
-              </Pressable>
-            </View>
-          ) : (
-            <View style={styles.state}>
-              <Ionicons
-                name="search-outline"
-                size={42}
-                color={COLORS.textMuted}
+            ) : (
+              <EmptyState
+                icon="search-outline"
+                title="Nenhuma igreja encontrada"
+                message="Tente buscar por outro nome ou bairro."
               />
-
-              <Text
-                style={styles.stateTitle}
-              >
-                Nenhuma igreja encontrada
-              </Text>
-
-              <Text
-                style={styles.stateText}
-              >
-                Tente buscar por outro nome
-                ou bairro.
-              </Text>
-            </View>
-          )
+            )}
+          </View>
         }
         ListFooterComponent={
           loadingMore ? (
-            <View style={styles.footer}>
-              <ActivityIndicator
-                color={COLORS.primary}
-              />
-
-              <Text
-                style={styles.footerText}
-              >
-                Carregando mais igrejas...
-              </Text>
-            </View>
+            <InlineLoading label="Carregando mais igrejas..." />
           ) : null
         }
       />
@@ -577,16 +524,13 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    color: COLORS.text,
-    fontSize: 28,
-    fontWeight: '900',
+    ...TYPOGRAPHY.screenTitle,
   },
 
   subtitle: {
     marginTop: SPACING.xs,
     marginBottom: SPACING.md,
-    color: COLORS.textMuted,
-    fontSize: 14,
+    ...TYPOGRAPHY.bodySmall,
     lineHeight: 20,
   },
 
@@ -598,9 +542,10 @@ const styles = StyleSheet.create({
     padding: SPACING.md,
     borderWidth: 1,
     borderColor: COLORS.border,
-    borderRadius: 14,
+    borderRadius: RADIUS.md,
     backgroundColor:
       COLORS.surface,
+    ...SHADOWS.soft,
   },
 
   locationContent: {
@@ -668,13 +613,13 @@ const styles = StyleSheet.create({
     marginTop: SPACING.lg,
     paddingHorizontal: SPACING.lg,
     paddingVertical: SPACING.md,
-    borderRadius: 12,
+    borderRadius: RADIUS.sm,
     backgroundColor:
       COLORS.primary,
   },
 
   retryButtonText: {
-    color: COLORS.surface,
+    color: COLORS.onPrimary,
     fontSize: 13,
     fontWeight: '800',
   },

@@ -3,14 +3,13 @@ import {
   useMemo,
   useRef,
   useState,
-} from 'react';
+  } from 'react';
 
 import {
   Alert,
   Pressable,
   ScrollView,
   StyleSheet,
-  Text,
   View,
 } from 'react-native';
 
@@ -27,8 +26,12 @@ import {
 
 import {
   COLORS,
+  RADIUS,
+  SHADOWS,
   SPACING,
+  TYPOGRAPHY,
 } from '../constants/theme';
+import Text from '../components/AppText';
 
 const DEFAULT_LAST_CONFESSION =
   LAST_CONFESSION_OPTIONS[0].value;
@@ -291,6 +294,7 @@ export default function ExaminationOfConscienceScreen() {
                             )
                           }
                           accessibilityRole="radio"
+                          accessibilityLabel={option.label}
                           accessibilityState={{
                             checked:
                               selected,
@@ -368,7 +372,7 @@ export default function ExaminationOfConscienceScreen() {
             <Ionicons
               name="document-text-outline"
               size={24}
-              color={COLORS.surface}
+              color={COLORS.onPrimary}
             />
           </View>
 
@@ -398,6 +402,8 @@ export default function ExaminationOfConscienceScreen() {
         <View style={styles.actionButtons}>
           <Pressable
             onPress={handleCopy}
+            accessibilityRole="button"
+            accessibilityLabel="Copiar roteiro de confissão"
             style={({ pressed }) => [
               styles.actionButton,
               styles.copyButton,
@@ -412,7 +418,7 @@ export default function ExaminationOfConscienceScreen() {
                   : 'copy-outline'
               }
               size={20}
-              color={COLORS.surface}
+              color={COLORS.onPrimary}
             />
 
             <Text
@@ -428,6 +434,8 @@ export default function ExaminationOfConscienceScreen() {
 
           <Pressable
             onPress={handleClear}
+            accessibilityRole="button"
+            accessibilityLabel="Limpar todas as marca??es"
             style={({ pressed }) => [
               styles.actionButton,
               styles.clearButton,
@@ -483,8 +491,8 @@ const styles = StyleSheet.create({
     marginBottom: SPACING.sm,
     paddingHorizontal: SPACING.sm,
     paddingVertical: SPACING.xs,
-    borderRadius: 999,
-    backgroundColor: `${COLORS.primary}12`,
+    borderRadius: RADIUS.full,
+    backgroundColor: COLORS.goldSoft,
   },
 
   tagText: {
@@ -495,16 +503,15 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    color: COLORS.text,
+    ...TYPOGRAPHY.screenTitle,
     fontSize: 29,
-    fontWeight: '900',
     lineHeight: 36,
   },
 
   subtitle: {
     marginTop: SPACING.sm,
+    ...TYPOGRAPHY.body,
     color: COLORS.textMuted,
-    fontSize: 15,
     lineHeight: 23,
   },
 
@@ -516,7 +523,7 @@ const styles = StyleSheet.create({
     padding: SPACING.md,
     borderWidth: 1,
     borderColor: COLORS.border,
-    borderRadius: 14,
+    borderRadius: RADIUS.md,
     backgroundColor: COLORS.surface,
   },
 
@@ -559,13 +566,13 @@ const styles = StyleSheet.create({
     padding: SPACING.md,
     borderWidth: 1,
     borderColor: COLORS.border,
-    borderRadius: 12,
+    borderRadius: RADIUS.sm,
     backgroundColor: COLORS.background,
   },
 
   optionSelected: {
     borderColor: COLORS.primary,
-    backgroundColor: `${COLORS.primary}0D`,
+    backgroundColor: COLORS.surfaceMuted,
   },
 
   optionPressed: {
@@ -580,7 +587,7 @@ const styles = StyleSheet.create({
     marginRight: SPACING.sm,
     borderWidth: 2,
     borderColor: COLORS.border,
-    borderRadius: 999,
+    borderRadius: RADIUS.full,
   },
 
   radioSelected: {
@@ -590,7 +597,7 @@ const styles = StyleSheet.create({
   radioDot: {
     width: 11,
     height: 11,
-    borderRadius: 999,
+    borderRadius: RADIUS.full,
     backgroundColor: COLORS.primary,
   },
 
@@ -607,8 +614,9 @@ const styles = StyleSheet.create({
   scriptContainer: {
     marginTop: SPACING.md,
     padding: SPACING.md,
-    borderRadius: 18,
+    borderRadius: RADIUS.lg,
     backgroundColor: COLORS.surface,
+    ...SHADOWS.card,
   },
 
   scriptHeader: {
@@ -623,7 +631,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: SPACING.sm,
-    borderRadius: 14,
+    borderRadius: RADIUS.md,
     backgroundColor: COLORS.primary,
   },
 
@@ -632,9 +640,7 @@ const styles = StyleSheet.create({
   },
 
   scriptTitle: {
-    color: COLORS.text,
-    fontSize: 20,
-    fontWeight: '900',
+    ...TYPOGRAPHY.sectionTitle,
   },
 
   scriptSubtitle: {
@@ -647,7 +653,7 @@ const styles = StyleSheet.create({
     padding: SPACING.md,
     borderWidth: 1,
     borderColor: COLORS.border,
-    borderRadius: 14,
+    borderRadius: RADIUS.md,
     backgroundColor: COLORS.background,
   },
 
@@ -671,7 +677,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: SPACING.sm,
     paddingHorizontal: SPACING.sm,
-    borderRadius: 12,
+    borderRadius: RADIUS.sm,
   },
 
   copyButton: {
@@ -685,7 +691,7 @@ const styles = StyleSheet.create({
   },
 
   copyButtonText: {
-    color: COLORS.surface,
+    color: COLORS.onPrimary,
     fontSize: 14,
     fontWeight: '800',
   },

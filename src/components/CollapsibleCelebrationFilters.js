@@ -2,7 +2,6 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  Text,
   TextInput,
   View,
 } from 'react-native';
@@ -18,8 +17,10 @@ import Ionicons
 import {
   COLORS,
   RADIUS,
+  SIZES,
   SPACING,
 } from '../constants/theme';
+import Text from './AppText';
 
 
 const DEFAULT_DAYS = [
@@ -252,6 +253,9 @@ CollapsibleCelebrationFilters({
                     )
                   }
                   disabled={disabled}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Dia: ${day.label}`}
+                  accessibilityState={{ selected, disabled }}
                   style={({ pressed }) => [
                     styles.dayChip,
 
@@ -377,6 +381,9 @@ CollapsibleCelebrationFilters({
                       )
                     }
                     disabled={disabled}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Ordenar por ${option.label}`}
+                    accessibilityState={{ selected, disabled }}
                     style={({ pressed }) => [
                       styles.orderButton,
 
@@ -428,6 +435,8 @@ CollapsibleCelebrationFilters({
             <Pressable
               onPress={handleClear}
               disabled={disabled}
+              accessibilityRole="button"
+              accessibilityLabel="Limpar filtros"
               style={({ pressed }) => [
                 styles.clearButton,
 
@@ -446,6 +455,8 @@ CollapsibleCelebrationFilters({
             <Pressable
               onPress={handleApply}
               disabled={disabled}
+              accessibilityRole="button"
+              accessibilityLabel="Aplicar filtros"
               style={({ pressed }) => [
                 styles.applyButton,
 
@@ -459,7 +470,7 @@ CollapsibleCelebrationFilters({
               <Ionicons
                 name="checkmark"
                 size={19}
-                color={COLORS.surface}
+                color={COLORS.onPrimary}
               />
 
               <Text style={styles.applyButtonText}>
@@ -501,7 +512,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: SPACING.sm,
-    borderRadius: 21,
+    borderRadius: RADIUS.full,
     backgroundColor:
       COLORS.background,
   },
@@ -536,13 +547,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 6,
-    borderRadius: 11,
+    borderRadius: RADIUS.full,
     backgroundColor:
       COLORS.primary,
   },
 
   badgeText: {
-    color: COLORS.surface,
+    color: COLORS.onPrimary,
     fontSize: 11,
     fontWeight: '800',
   },
@@ -567,13 +578,15 @@ const styles = StyleSheet.create({
   },
 
   dayChip: {
+    minHeight: SIZES.touchTarget,
+    justifyContent: 'center',
     paddingHorizontal:
       SPACING.md,
     paddingVertical:
       SPACING.sm,
     borderWidth: 1,
     borderColor: COLORS.border,
-    borderRadius: 999,
+    borderRadius: RADIUS.full,
     backgroundColor:
       COLORS.background,
   },
@@ -592,7 +605,7 @@ const styles = StyleSheet.create({
   },
 
   dayChipTextSelected: {
-    color: COLORS.surface,
+    color: COLORS.onPrimary,
   },
 
   timeRow: {
@@ -659,7 +672,7 @@ const styles = StyleSheet.create({
   },
 
   orderButtonTextSelected: {
-    color: COLORS.surface,
+    color: COLORS.onPrimary,
   },
 
   locationBox: {
@@ -717,7 +730,7 @@ const styles = StyleSheet.create({
   },
 
   applyButtonText: {
-    color: COLORS.surface,
+    color: COLORS.onPrimary,
     fontWeight: '800',
   },
 

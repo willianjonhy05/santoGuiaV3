@@ -2,17 +2,20 @@ import {
   Image,
   Pressable,
   StyleSheet,
-  Text,
   View,
 } from 'react-native';
 
 import Ionicons from '@expo/vector-icons/Ionicons';
 
+import { mediaUrl } from '../config/api';
+
 import {
   COLORS,
   RADIUS,
+  SHADOWS,
   SPACING,
 } from '../constants/theme';
+import Text from './AppText';
 
 function formatDistance(value) {
   if (
@@ -63,7 +66,7 @@ export default function ChurchListItem({
       {church.imagem_url ? (
         <Image
           source={{
-            uri: church.imagem_url,
+            uri: mediaUrl(church.imagem_url),
           }}
           resizeMode="cover"
           style={styles.image}
@@ -175,12 +178,13 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border,
     borderRadius: RADIUS.md,
     backgroundColor: COLORS.surface,
+    ...SHADOWS.soft,
   },
 
   image: {
     width: 82,
     height: 82,
-    borderRadius: 12,
+    borderRadius: RADIUS.sm,
     backgroundColor: COLORS.border,
   },
 
@@ -189,7 +193,7 @@ const styles = StyleSheet.create({
     height: 82,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 12,
+    borderRadius: RADIUS.sm,
     backgroundColor:
       COLORS.background,
   },
@@ -206,7 +210,7 @@ const styles = StyleSheet.create({
   },
 
   type: {
-    color: COLORS.primary,
+    color: COLORS.primaryLight,
     fontSize: 10,
     fontWeight: '800',
     textTransform: 'uppercase',
@@ -247,8 +251,12 @@ const styles = StyleSheet.create({
   },
 
   favoriteButton: {
-    alignSelf: 'flex-start',
-    padding: SPACING.xs,
+    alignSelf: 'center',
+    width: 44,
+    height: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: RADIUS.full,
   },
 
   pressed: {

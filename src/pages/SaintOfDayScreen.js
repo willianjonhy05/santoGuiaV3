@@ -2,15 +2,13 @@ import {
   useEffect,
   useMemo,
   useState,
-} from 'react';
+  } from 'react';
 
 import {
-  ActivityIndicator,
   Pressable,
   RefreshControl,
   ScrollView,
   StyleSheet,
-  Text,
   View,
 } from 'react-native';
 
@@ -35,8 +33,16 @@ import {
 
 import {
   COLORS,
+  RADIUS,
   SPACING,
+  TYPOGRAPHY,
 } from '../constants/theme';
+import Text from '../components/AppText';
+import {
+  EmptyState,
+  ErrorState,
+  LoadingState,
+} from '../components/ScreenState';
 
 LocaleConfig.locales['pt-br'] = {
   monthNames: [
@@ -125,8 +131,8 @@ export default function SaintOfDayScreen() {
           selected: true,
           marked: true,
           selectedColor: COLORS.primary,
-          selectedTextColor: COLORS.surface,
-          dotColor: COLORS.surface,
+          selectedTextColor: COLORS.onPrimary,
+          dotColor: COLORS.onPrimary,
         },
       };
     }
@@ -140,7 +146,7 @@ export default function SaintOfDayScreen() {
       [selectedDate]: {
         selected: true,
         selectedColor: COLORS.primary,
-        selectedTextColor: COLORS.surface,
+        selectedTextColor: COLORS.onPrimary,
       },
     };
   }, [
@@ -310,6 +316,8 @@ export default function SaintOfDayScreen() {
 
         <Pressable
           onPress={handleToday}
+          accessibilityRole="button"
+          accessibilityLabel="Ver santo de hoje"
           style={({ pressed }) => [
             styles.todayButton,
 
@@ -333,6 +341,9 @@ export default function SaintOfDayScreen() {
             (current) => !current
           )
         }
+        accessibilityRole="button"
+        accessibilityLabel="Selecionar data"
+        accessibilityState={{ expanded: calendarVisible }}
         style={({ pressed }) => [
           styles.calendarToggleButton,
           pressed && styles.buttonPressed,
@@ -393,13 +404,13 @@ export default function SaintOfDayScreen() {
                 COLORS.text,
 
               textDisabledColor:
-                COLORS.border,
+                COLORS.borderStrong,
 
               dotColor:
                 COLORS.primary,
 
               selectedDotColor:
-                COLORS.surface,
+                COLORS.onPrimary,
 
               arrowColor:
                 COLORS.primary,
@@ -421,49 +432,27 @@ export default function SaintOfDayScreen() {
       ) : null}
       {loading && !refreshing ? (
         <View style={styles.stateContainer}>
-          <ActivityIndicator
-            size="large"
-            color={COLORS.primary}
+          <LoadingState
+            label="Carregando Santo do Dia..."
+            cards={2}
           />
-
-          <Text style={styles.stateText}>
-            Carregando Santo do Dia...
-          </Text>
         </View>
       ) : null}
 
       {!loading && error ? (
-        <View style={styles.errorContainer}>
-          <Text style={styles.errorIcon}>
-            🙏
-          </Text>
+        <ErrorState
+          title="Não foi possível carregar"
+          message={error}
+          onRetry={handleRetry}
+        />
+      ) : null}
 
-          <Text style={styles.errorTitle}>
-            Não foi possível carregar
-          </Text>
-
-          <Text style={styles.errorMessage}>
-            {error}
-          </Text>
-
-          <Pressable
-            onPress={handleRetry}
-            style={({ pressed }) => [
-              styles.retryButton,
-
-              pressed &&
-              styles.buttonPressed,
-            ]}
-          >
-            <Text
-              style={
-                styles.retryButtonText
-              }
-            >
-              Tentar novamente
-            </Text>
-          </Pressable>
-        </View>
+      {!loading && !error && !saint ? (
+        <EmptyState
+          icon="calendar-outline"
+          title="Nenhum santo encontrado"
+          message="Não há informações registradas para esta data. Tente escolher outro dia."
+        />
       ) : null}
 
       {!loading &&
@@ -504,16 +493,12 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    color: COLORS.text,
-    fontSize: 27,
-    fontWeight: '900',
+    ...TYPOGRAPHY.screenTitle,
   },
 
   subtitle: {
     marginTop: SPACING.xs,
-    color: COLORS.textMuted,
-    fontSize: 14,
-    lineHeight: 21,
+    ...TYPOGRAPHY.bodySmall,
   },
 
   todayButton: {
@@ -523,13 +508,16 @@ const styles = StyleSheet.create({
     paddingVertical:
       SPACING.sm,
 
-    borderRadius: 10,
+    minHeight: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: RADIUS.sm,
     backgroundColor:
       COLORS.primary,
   },
 
   todayButtonText: {
-    color: COLORS.surface,
+    color: COLORS.onPrimary,
     fontSize: 13,
     fontWeight: '800',
   },
@@ -543,7 +531,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     borderWidth: 1,
     borderColor: COLORS.border,
-    borderRadius: 18,
+    borderRadius: RADIUS.md,
     backgroundColor:
       COLORS.surface,
   },
@@ -560,53 +548,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
 
-  errorContainer: {
-    alignItems: 'center',
-    padding: SPACING.xl,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    borderRadius: 18,
-    backgroundColor:
-      COLORS.surface,
-  },
-
-  errorIcon: {
-    fontSize: 44,
-  },
-
-  errorTitle: {
-    marginTop: SPACING.sm,
-    color: COLORS.text,
-    fontSize: 19,
-    fontWeight: '800',
-  },
-
-  errorMessage: {
-    marginTop: SPACING.sm,
-    color: COLORS.textMuted,
-    fontSize: 14,
-    lineHeight: 21,
-    textAlign: 'center',
-  },
-
-  retryButton: {
-    marginTop: SPACING.lg,
-    paddingHorizontal:
-      SPACING.lg,
-
-    paddingVertical:
-      SPACING.md,
-
-    borderRadius: 12,
-    backgroundColor:
-      COLORS.primary,
-  },
-
-  retryButtonText: {
-    color: COLORS.surface,
-    fontSize: 14,
-    fontWeight: '800',
-  },
   calendarToggleButton: {
     minHeight: 58,
     flexDirection: 'row',
@@ -617,7 +558,7 @@ const styles = StyleSheet.create({
     paddingVertical: SPACING.sm,
     borderWidth: 1,
     borderColor: COLORS.border,
-    borderRadius: 14,
+    borderRadius: RADIUS.md,
     backgroundColor: COLORS.surface,
   },
 

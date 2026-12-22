@@ -2,17 +2,14 @@ import {
   useCallback,
   useEffect,
   useState,
-} from 'react';
+  } from 'react';
 
 import {
-  ActivityIndicator,
   FlatList,
   Image,
   Platform,
-  Pressable,
   ScrollView,
   StyleSheet,
-  Text,
   View,
 } from 'react-native';
 
@@ -58,6 +55,8 @@ import {
   RADIUS,
   SPACING,
 } from '../constants/theme';
+import Text from '../components/AppText';
+import { InlineLoading, ErrorState, EmptyState } from '../components/ScreenState';
 
 
 const EMPTY_CELEBRATIONS = {
@@ -313,6 +312,8 @@ export default function HomeScreen({
           católica em um só lugar.
         </Text>
 
+        <View style={styles.heroDivider} />
+
         <NearbyChurchesSection
           onSeeAll={() =>
             navigation.navigate(
@@ -469,63 +470,28 @@ export default function HomeScreen({
           />
 
           {newsLoading ? (
-            <View
-              style={
-                styles.newsLoading
-              }
-            >
-              <ActivityIndicator
-                color={COLORS.primary}
-              />
-
-              <Text
-                style={
-                  styles.newsLoadingText
-                }
-              >
-                Carregando notícias...
-              </Text>
-            </View>
+            <InlineLoading label="Carregando notícias..." />
           ) : null}
 
-          {!newsLoading &&
-            newsError ? (
-            <View
-              style={
-                styles.newsError
-              }
-            >
-              <Text
-                style={
-                  styles.newsErrorText
-                }
-              >
-                {newsError}
-              </Text>
+          {!newsLoading && newsError ? (
+            <ErrorState
+              compact
+              title="Notícias indisponíveis"
+              message={newsError}
+              onRetry={() => {
+                setNewsLoading(true);
+                loadLatestNews({ ignoreCache: true });
+              }}
+            />
+          ) : null}
 
-              <Pressable
-                onPress={() => {
-                  setNewsLoading(true);
-
-                  loadLatestNews({
-                    ignoreCache: true,
-                  });
-                }}
-                style={({ pressed }) => [
-                  styles.retryButton,
-                  pressed &&
-                  styles.buttonPressed,
-                ]}
-              >
-                <Text
-                  style={
-                    styles.retryButtonText
-                  }
-                >
-                  Tentar novamente
-                </Text>
-              </Pressable>
-            </View>
+          {!newsLoading && !newsError && latestNews.length === 0 ? (
+            <EmptyState
+              compact
+              icon="newspaper-outline"
+              title="Sem notícias por enquanto"
+              message="As notícias da Arquidiocese aparecerão aqui assim que forem publicadas."
+            />
           ) : null}
 
           {!newsLoading &&
@@ -568,7 +534,8 @@ export default function HomeScreen({
 const styles = StyleSheet.create({
   content: {
     padding: SPACING.md,
-    paddingBottom: SPACING.xl,
+    paddingTop: SPACING.lg,
+    paddingBottom: SPACING.xxl,
   },
 
   logoContainer: {
@@ -604,9 +571,17 @@ const styles = StyleSheet.create({
   title: {
     marginTop: SPACING.sm,
     color: COLORS.text,
-    fontSize: 29,
+    fontSize: 30,
     fontWeight: '900',
-    lineHeight: 34,
+    lineHeight: 37,
+  },
+
+  heroDivider: {
+    width: 44,
+    height: 3,
+    marginTop: SPACING.md,
+    borderRadius: RADIUS.full,
+    backgroundColor: COLORS.accent,
   },
 
   subtitle: {
@@ -647,7 +622,7 @@ const styles = StyleSheet.create({
     padding: SPACING.md,
     borderWidth: 1,
     borderColor: COLORS.border,
-    borderRadius: 12,
+    borderRadius: RADIUS.sm,
     backgroundColor: COLORS.surface,
   },
 
@@ -666,7 +641,7 @@ const styles = StyleSheet.create({
   },
 
   retryButtonText: {
-    color: COLORS.surface,
+    color: COLORS.onPrimary,
     fontSize: 13,
     fontWeight: '800',
   },

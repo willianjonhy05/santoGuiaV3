@@ -1,5 +1,9 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { COLORS, RADIUS, SPACING } from '../constants/theme';
+import {
+  StyleSheet,
+  View,
+} from 'react-native';
+import { COLORS, RADIUS, SHADOWS, SPACING } from '../constants/theme';
+import Text from './AppText';
 
 export default function LiturgySection({
   title,
@@ -39,6 +43,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS.border,
     backgroundColor: COLORS.surface,
+    ...SHADOWS.soft,
   },
   title: {
     color: COLORS.primary,
@@ -47,7 +52,7 @@ const styles = StyleSheet.create({
   },
   reference: {
     marginTop: SPACING.xs,
-    color: COLORS.secondary,
+    color: COLORS.primaryLight,
     fontSize: 14,
     fontWeight: '900',
   },

@@ -1,11 +1,11 @@
-import { useState } from 'react';
+import {
+  useState } from 'react';
 
 import {
   Alert,
   Keyboard,
   Platform,
   StyleSheet,
-  Text,
   View,
 } from 'react-native';
 
@@ -15,6 +15,8 @@ import {
 
 import ContactForm from '../components/ContactForm';
 
+import { InlineLoading } from '../components/ScreenState';
+
 import {
   ContactApiError,
   sendContactMessage,
@@ -23,7 +25,9 @@ import {
 import {
   COLORS,
   SPACING,
+  TYPOGRAPHY,
 } from '../constants/theme';
+import Text from '../components/AppText';
 
 function validateForm(formData) {
   const name = formData?.name?.trim();
@@ -155,11 +159,7 @@ export default function ContactScreen({ navigation }) {
         />
 
         {isSubmitting && (
-          <View style={styles.sendingContainer}>
-            <Text style={styles.sendingText}>
-              Enviando sua mensagem...
-            </Text>
-          </View>
+          <InlineLoading label="Enviando sua mensagem..." />
         )}
       </KeyboardAwareScrollView>
     </View>
@@ -183,27 +183,13 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    color: COLORS.text,
-    fontSize: 26,
-    fontWeight: '900',
+    ...TYPOGRAPHY.screenTitle,
   },
 
   subtitle: {
     marginTop: SPACING.sm,
     marginBottom: SPACING.lg,
+    ...TYPOGRAPHY.body,
     color: COLORS.textMuted,
-    lineHeight: 21,
-  },
-
-  sendingContainer: {
-    alignItems: 'center',
-    marginTop: SPACING.md,
-    marginBottom: SPACING.lg,
-  },
-
-  sendingText: {
-    color: COLORS.primary,
-    fontSize: 14,
-    fontWeight: '700',
   },
 });

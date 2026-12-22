@@ -15,6 +15,9 @@ import {
 import { WebView } from
   'react-native-webview';
 
+import { API_DOMAIN } from '../config/api';
+import { MAP_COLORS } from '../constants/theme';
+
 const DEFAULT_CENTER = {
   latitude: -5.0892,
   longitude: -42.8016,
@@ -47,7 +50,7 @@ const LEAFLET_HTML = `
       margin: 0;
       padding: 0;
       overflow: hidden;
-      background: #ececec;
+      background: ${MAP_COLORS.tileBackground};
     }
 
     .leaflet-container {
@@ -67,12 +70,12 @@ const LEAFLET_HTML = `
       position: relative;
       width: 24px;
       height: 24px;
-      border: 3px solid #ffffff;
+      border: 3px solid ${MAP_COLORS.white};
       border-radius: 50% 50% 50% 0;
-      background: #76502f;
+      background: ${MAP_COLORS.marker};
       box-shadow:
         0 2px 8px
-        rgba(0, 0, 0, 0.35);
+        ${MAP_COLORS.markerShadow};
       transform: rotate(-45deg);
     }
 
@@ -83,17 +86,17 @@ const LEAFLET_HTML = `
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: #ffffff;
+      background: ${MAP_COLORS.white};
       content: "";
     }
 
     .church-marker.selected {
       width: 29px;
       height: 29px;
-      background: #b5783f;
+      background: ${MAP_COLORS.markerActive};
       box-shadow:
         0 3px 12px
-        rgba(0, 0, 0, 0.5);
+        ${MAP_COLORS.markerShadowStrong};
     }
 
     .church-marker.selected::after {
@@ -111,24 +114,24 @@ const LEAFLET_HTML = `
     .user-marker {
       width: 18px;
       height: 18px;
-      border: 4px solid #ffffff;
+      border: 4px solid ${MAP_COLORS.white};
       border-radius: 50%;
-      background: #2778e8;
+      background: ${MAP_COLORS.marker};
       box-shadow:
         0 0 0 7px
-        rgba(39, 120, 232, 0.24);
+        ${MAP_COLORS.userHalo};
     }
 
     .popup-title {
       margin: 0 0 5px;
-      color: #111111;
+      color: ${MAP_COLORS.markerText};
       font-size: 14px;
       font-weight: 800;
     }
 
     .popup-address {
       margin: 0;
-      color: #555555;
+      color: ${MAP_COLORS.markerTextMuted};
       font-size: 12px;
       line-height: 17px;
     }
@@ -142,11 +145,11 @@ const LEAFLET_HTML = `
       right: 20px;
       padding: 14px;
       border-radius: 12px;
-      color: #333333;
-      background: #ffffff;
+      color: ${MAP_COLORS.markerText};
+      background: ${MAP_COLORS.white};
       box-shadow:
         0 2px 12px
-        rgba(0, 0, 0, 0.2);
+        ${MAP_COLORS.overlay};
       text-align: center;
       transform:
         translateY(-50%);
@@ -947,8 +950,7 @@ const OpenStreetMapView =
             ref={webViewRef}
             source={{
               html: LEAFLET_HTML,
-              baseUrl:
-                'https://api.missaemteresina.com.br',
+              baseUrl: API_DOMAIN,
             }}
             originWhitelist={['*']}
             onMessage={handleMessage}
@@ -995,11 +997,11 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     overflow: 'hidden',
-    backgroundColor: '#ececec',
+    backgroundColor: MAP_COLORS.tileBackground,
   },
 
   webView: {
     flex: 1,
-    backgroundColor: '#ececec',
+    backgroundColor: MAP_COLORS.tileBackground,
   },
 });

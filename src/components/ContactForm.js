@@ -1,8 +1,9 @@
-import { useRef, useState } from 'react';
+import {
+  useRef,
+  useState } from 'react';
 
 import {
   StyleSheet,
-  Text,
   TextInput,
   View,
 } from 'react-native';
@@ -12,8 +13,12 @@ import CustomButton from './CustomButton';
 
 import {
   COLORS,
+  RADIUS,
+  SIZES,
   SPACING,
+  TYPOGRAPHY,
 } from '../constants/theme';
+import Text from './AppText';
 
 function formatPhone(value) {
   const digits = value
@@ -64,6 +69,8 @@ export default function ContactForm({
     subject: '',
     message: '',
   });
+
+  const [messageFocused, setMessageFocused] = useState(false);
 
   const emailInputRef = useRef(null);
   const phoneInputRef = useRef(null);
@@ -174,8 +181,11 @@ export default function ContactForm({
           autoCorrect
           maxLength={2000}
           blurOnSubmit={false}
+          onFocus={() => setMessageFocused(true)}
+          onBlur={() => setMessageFocused(false)}
           style={[
             styles.input,
+            messageFocused && styles.inputFocused,
             styles.messageInput,
           ]}
         />
@@ -209,10 +219,8 @@ const styles = StyleSheet.create({
   },
 
   label: {
+    ...TYPOGRAPHY.label,
     marginBottom: SPACING.xs,
-    color: COLORS.text,
-    fontSize: 14,
-    fontWeight: '700',
   },
 
   contactHint: {
@@ -224,14 +232,21 @@ const styles = StyleSheet.create({
 
   input: {
     width: '100%',
+    minHeight: SIZES.inputHeight,
     borderWidth: 1,
     borderColor: COLORS.border,
-    borderRadius: 12,
+    borderRadius: RADIUS.md,
     backgroundColor: COLORS.surface,
     color: COLORS.text,
-    fontSize: 16,
-    paddingHorizontal: SPACING.sm,
+    fontFamily: TYPOGRAPHY.body.fontFamily,
+    fontSize: 15,
+    paddingHorizontal: SPACING.md,
     paddingVertical: SPACING.sm,
+  },
+
+  inputFocused: {
+    borderColor: COLORS.primary,
+    borderWidth: 2,
   },
 
   messageInput: {

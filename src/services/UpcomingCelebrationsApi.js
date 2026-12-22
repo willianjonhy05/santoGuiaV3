@@ -1,5 +1,4 @@
-const API_BASE_URL =
-  'https://api.missaemteresina.com.br/api';
+import { API_BASE_URL } from '../config/api';
 
 
 export class UpcomingCelebrationsApiError

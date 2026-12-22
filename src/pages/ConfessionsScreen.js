@@ -1,10 +1,7 @@
 import {
-  ActivityIndicator,
   Alert,
   FlatList,
-  Pressable,
   StyleSheet,
-  Text,
   View,
 } from 'react-native';
 
@@ -38,6 +35,12 @@ import {
   RADIUS,
   SPACING,
 } from '../constants/theme';
+import Text from '../components/AppText';
+import {
+  EmptyState,
+  ErrorState,
+  LoadingState,
+} from '../components/ScreenState';
 
 
 
@@ -637,100 +640,19 @@ export default function ConfessionsScreen({
 
 
         {error ? (
-
-          <View style={styles.errorCard}>
-
-
-            <Text style={styles.errorTitle}>
-
-              Não foi possível carregar
-
-            </Text>
-
-
-
-            <Text style={styles.errorMessage}>
-
-              {error}
-
-            </Text>
-
-
-
-
-            <Pressable
-
-              onPress={
-                handleRetry
-              }
-
-
-              style={({pressed}) => [
-
-                styles.retryButton,
-
-
-                pressed &&
-                styles.pressed,
-
-              ]}
-
-            >
-
-              <Text
-                style={
-                  styles.retryButtonText
-                }
-              >
-
-                Tentar novamente
-
-              </Text>
-
-
-            </Pressable>
-
-
-          </View>
-
-
+          <ErrorState
+            title="Não foi possível carregar"
+            message={error}
+            onRetry={handleRetry}
+          />
         ) : null}
-
-
-
-
-
 
         {loading ? (
-
-          <View style={styles.loading}>
-
-
-            <ActivityIndicator
-
-              size="large"
-
-              color={
-                COLORS.primary
-              }
-
-            />
-
-
-
-            <Text style={styles.loadingText}>
-
-              Carregando confissões...
-
-            </Text>
-
-
-          </View>
-
-
+          <LoadingState
+            label="Carregando confissões..."
+            cards={3}
+          />
         ) : null}
-
-
       </View>
 
     );
@@ -758,28 +680,12 @@ export default function ConfessionsScreen({
 
     return (
 
-      <View style={styles.emptyCard}>
-
-
-        <Text style={styles.emptyTitle}>
-
-          Nenhuma confissão encontrada
-
-        </Text>
-
-
-
-
-        <Text style={styles.emptyText}>
-
-          Altere o dia ou horário para
-          encontrar outras confissões.
-
-        </Text>
-
-
-
-      </View>
+      <EmptyState
+          icon="calendar-outline"
+          title="Nenhuma confissão encontrada"
+          message="Altere o dia ou horário para encontrar outras confissões."
+          compact
+        />
 
     );
 

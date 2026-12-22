@@ -1,7 +1,6 @@
 import {
   Pressable,
   StyleSheet,
-  Text,
   View,
 } from 'react-native';
 
@@ -11,8 +10,11 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 
 import {
   COLORS,
+  RADIUS,
+  SHADOWS,
   SPACING,
 } from '../constants/theme';
+import Text from './AppText';
 
 export default function ConscienceAccordion({
   title,
@@ -32,6 +34,7 @@ export default function ConscienceAccordion({
       <Pressable
         onPress={toggleAccordion}
         accessibilityRole="button"
+        accessibilityLabel={title}
         accessibilityState={{
           expanded: isOpen,
         }}
@@ -71,8 +74,9 @@ const styles = StyleSheet.create({
     marginBottom: SPACING.md,
     borderWidth: 1,
     borderColor: COLORS.border,
-    borderRadius: 16,
+    borderRadius: RADIUS.md,
     backgroundColor: COLORS.surface,
+    ...SHADOWS.soft,
   },
 
   header: {

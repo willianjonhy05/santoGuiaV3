@@ -1,6 +1,7 @@
 import { splitDateString } from '../utils/date';
+import { LITURGY_API_BASE_URL } from '../config/api';
 
-const BASE_URL = 'https://liturgia.up.railway.app/v2/';
+const BASE_URL = LITURGY_API_BASE_URL;
 const responseCache = new Map();
 
 function buildLiturgyUrl(dateString) {

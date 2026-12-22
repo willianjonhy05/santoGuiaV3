@@ -6,7 +6,6 @@ import {
 import {
   FlatList,
   StyleSheet,
-  Text,
   View,
 } from 'react-native';
 
@@ -19,6 +18,9 @@ import SearchBar
 import PrayerRowItem
   from '../components/PrayerRowItem';
 
+import Text from '../components/AppText';
+import { EmptyState } from '../components/ScreenState';
+
 import {
   PRAYERS,
 } from '../data/prayers';
@@ -26,8 +28,8 @@ import {
 import {
   COLORS,
   SPACING,
+  TYPOGRAPHY,
 } from '../constants/theme';
-
 
 function normalizeText(value) {
   return String(value ?? '')
@@ -40,7 +42,6 @@ function normalizeText(value) {
     .toLowerCase();
 }
 
-
 export default function PrayersScreen({
   navigation,
 }) {
@@ -48,7 +49,6 @@ export default function PrayersScreen({
     query,
     setQuery,
   ] = useState('');
-
 
   const filteredPrayers =
     useMemo(() => {
@@ -80,7 +80,6 @@ export default function PrayersScreen({
       );
     }, [query]);
 
-
   function openPrayer(prayer) {
     navigation.navigate(
       'PrayerDetail',
@@ -92,7 +91,6 @@ export default function PrayersScreen({
       }
     );
   }
-
 
   return (
     <ScreenContainer>
@@ -151,15 +149,11 @@ export default function PrayersScreen({
         ]}
         ListEmptyComponent={
           <View style={styles.empty}>
-            <Text style={styles.emptyTitle}>
-              Nenhuma oração encontrada
-            </Text>
-
-            <Text style={styles.emptyText}>
-              Não encontramos resultados
-              para “{query}”. Tente pesquisar
-              por outro nome ou categoria.
-            </Text>
+            <EmptyState
+              icon="search-outline"
+              title="Nenhuma oração encontrada"
+              message={`Não encontramos resultados para "${query}". Tente pesquisar por outro nome ou categoria.`}
+            />
           </View>
         }
       />
@@ -167,55 +161,31 @@ export default function PrayersScreen({
   );
 }
 
-
 const styles = StyleSheet.create({
   header: {
-    paddingTop:
-      SPACING.md,
-
-    paddingHorizontal:
-      SPACING.md,
+    paddingTop: SPACING.md,
+    paddingHorizontal: SPACING.md,
   },
 
   title: {
-    color:
-      COLORS.text,
-
-    fontSize: 28,
-    fontWeight: '900',
+    ...TYPOGRAPHY.screenTitle,
   },
 
   subtitle: {
-    marginTop:
-      SPACING.xs,
-
-    marginBottom:
-      SPACING.xs,
-
-    color:
-      COLORS.textMuted,
-
-    fontSize: 14,
-    lineHeight: 20,
+    marginTop: SPACING.xs,
+    marginBottom: SPACING.xs,
+    ...TYPOGRAPHY.bodySmall,
   },
 
   resultCount: {
-    marginTop:
-      SPACING.xs,
-
-    marginBottom:
-      SPACING.sm,
-
-    color:
-      COLORS.textMuted,
-
-    fontSize: 12,
+    marginTop: SPACING.xs,
+    marginBottom: SPACING.sm,
+    ...TYPOGRAPHY.caption,
     fontWeight: '600',
   },
 
   listContent: {
-    paddingBottom:
-      SPACING.xl,
+    paddingBottom: SPACING.xl,
   },
 
   emptyListContent: {
@@ -225,31 +195,7 @@ const styles = StyleSheet.create({
   empty: {
     flex: 1,
     minHeight: 320,
-    alignItems: 'center',
     justifyContent: 'center',
-    padding:
-      SPACING.xl,
-  },
-
-  emptyTitle: {
-    color:
-      COLORS.text,
-
-    fontSize: 18,
-    fontWeight: '800',
-    textAlign: 'center',
-  },
-
-  emptyText: {
-    maxWidth: 300,
-    marginTop:
-      SPACING.sm,
-
-    color:
-      COLORS.textMuted,
-
-    fontSize: 14,
-    lineHeight: 21,
-    textAlign: 'center',
+    padding: SPACING.lg,
   },
 });

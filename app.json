@@ -10,7 +10,7 @@
     "splash": {
       "image": "./assets/splash_icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#F2F5F7"
+      "backgroundColor": "#F4F1E8"
     },
     "ios": {
       "supportsTablet": true,
@@ -25,7 +25,7 @@
       "softwareKeyboardLayoutMode": "pan",
       "adaptiveIcon": {
         "foregroundImage": "./assets/icon.png",
-        "backgroundColor": "#F2F5F7"
+        "backgroundColor": "#F4F1E8"
       },
       "edgeToEdgeEnabled": true,
       "permissions": [
@@ -70,10 +70,10 @@
           "image": "./assets/splash_icon.png",
           "imageWidth": 220,
           "resizeMode": "contain",
-          "backgroundColor": "#f2f5F7",
+          "backgroundColor": "#F4F1E8",
           "dark": {
             "image": "./assets/splash_icon.png",
-            "backgroundColor": "#f2f5F7"
+            "backgroundColor": "#F4F1E8"
           }
         }
       ],
@@ -87,7 +87,7 @@
         "expo-notifications",
         {
           "icon": "./assets/icon.png",
-          "color": "#F2F5F7",
+          "color": "#D4A72C",
           "sounds": [
             "./assets/notification_sound.wav"
           ]

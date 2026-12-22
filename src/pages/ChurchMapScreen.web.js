@@ -5,18 +5,21 @@ import {
 } from 'react';
 
 import {
-  ActivityIndicator,
   FlatList,
   Linking,
-  Pressable,
   StyleSheet,
-  Text,
   View,
 } from 'react-native';
 
 import Ionicons from '@expo/vector-icons/Ionicons';
 
 import ChurchMapCard from '../components/ChurchMapCard';
+import Text from '../components/AppText';
+import {
+  EmptyState,
+  ErrorState,
+  LoadingState,
+} from '../components/ScreenState';
 
 import {
   buildChurchMapsUrl,
@@ -26,7 +29,10 @@ import {
 
 import {
   COLORS,
+  RADIUS,
+  SHADOWS,
   SPACING,
+  TYPOGRAPHY,
 } from '../constants/theme';
 
 export default function ChurchMapScreen() {
@@ -106,14 +112,10 @@ export default function ChurchMapScreen() {
   ) {
     return (
       <View style={styles.stateContainer}>
-        <ActivityIndicator
-          size="large"
-          color={COLORS.primary}
+        <LoadingState
+          label="Carregando igrejas..."
+          cards={3}
         />
-
-        <Text style={styles.stateText}>
-          Carregando igrejas...
-        </Text>
       </View>
     );
   }
@@ -124,34 +126,12 @@ export default function ChurchMapScreen() {
   ) {
     return (
       <View style={styles.stateContainer}>
-        <Ionicons
-          name="map-outline"
-          size={48}
-          color={COLORS.primary}
+        <ErrorState
+          icon="map-outline"
+          title="Não foi possível carregar"
+          message={error}
+          onRetry={() => loadChurches()}
         />
-
-        <Text style={styles.errorTitle}>
-          Não foi possível carregar
-        </Text>
-
-        <Text style={styles.stateText}>
-          {error}
-        </Text>
-
-        <Pressable
-          onPress={() =>
-            loadChurches()
-          }
-          style={styles.retryButton}
-        >
-          <Text
-            style={
-              styles.retryButtonText
-            }
-          >
-            Tentar novamente
-          </Text>
-        </Pressable>
       </View>
     );
   }
@@ -171,9 +151,11 @@ export default function ChurchMapScreen() {
           style={styles.churchCard}
         />
       )}
-      contentContainerStyle={
-        styles.content
-      }
+      contentContainerStyle={[
+        styles.content,
+        churches.length === 0 &&
+          styles.emptyContent,
+      ]}
       ListHeaderComponent={
         <View style={styles.header}>
           <Text style={styles.title}>
@@ -205,6 +187,13 @@ export default function ChurchMapScreen() {
           </View>
         </View>
       }
+      ListEmptyComponent={
+        <EmptyState
+          icon="map-outline"
+          title="Nenhuma igreja encontrada"
+          message="Ainda não há igrejas cadastradas para exibir no mapa."
+        />
+      }
     />
   );
 }
@@ -213,8 +202,11 @@ const styles = StyleSheet.create({
   content: {
     padding: SPACING.md,
     paddingBottom: SPACING.xl,
-    backgroundColor:
-      COLORS.background,
+    backgroundColor: COLORS.background,
+  },
+
+  emptyContent: {
+    flexGrow: 1,
   },
 
   header: {
@@ -222,16 +214,13 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    color: COLORS.text,
-    fontSize: 28,
-    fontWeight: '900',
+    ...TYPOGRAPHY.screenTitle,
   },
 
   subtitle: {
     marginTop: SPACING.sm,
+    ...TYPOGRAPHY.body,
     color: COLORS.textMuted,
-    fontSize: 14,
-    lineHeight: 21,
   },
 
   webNotice: {
@@ -240,9 +229,11 @@ const styles = StyleSheet.create({
     gap: SPACING.sm,
     marginTop: SPACING.md,
     padding: SPACING.md,
-    borderRadius: 14,
-    backgroundColor:
-      COLORS.surface,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: RADIUS.md,
+    backgroundColor: COLORS.surface,
+    ...SHADOWS.soft,
   },
 
   webNoticeText: {
@@ -259,37 +250,8 @@ const styles = StyleSheet.create({
 
   stateContainer: {
     flex: 1,
-    alignItems: 'center',
     justifyContent: 'center',
-    padding: SPACING.xl,
-    backgroundColor:
-      COLORS.background,
-  },
-
-  stateText: {
-    marginTop: SPACING.md,
-    color: COLORS.textMuted,
-    textAlign: 'center',
-  },
-
-  errorTitle: {
-    marginTop: SPACING.md,
-    color: COLORS.text,
-    fontSize: 19,
-    fontWeight: '800',
-  },
-
-  retryButton: {
-    marginTop: SPACING.lg,
-    paddingHorizontal: SPACING.lg,
-    paddingVertical: SPACING.md,
-    borderRadius: 12,
-    backgroundColor:
-      COLORS.primary,
-  },
-
-  retryButtonText: {
-    color: COLORS.surface,
-    fontWeight: '800',
+    padding: SPACING.md,
+    backgroundColor: COLORS.background,
   },
 });

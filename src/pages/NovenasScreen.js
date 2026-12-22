@@ -1,10 +1,7 @@
 import {
-  ActivityIndicator,
   Alert,
   FlatList,
-  Pressable,
   StyleSheet,
-  Text,
   View,
 } from 'react-native';
 
@@ -33,6 +30,12 @@ import {
   RADIUS,
   SPACING,
 } from '../constants/theme';
+import Text from '../components/AppText';
+import {
+  EmptyState,
+  ErrorState,
+  LoadingState,
+} from '../components/ScreenState';
 
 
 const DEFAULT_FILTERS = {
@@ -424,54 +427,18 @@ export default function NovenasScreen({
 
 
         {error ? (
-          <View style={styles.errorCard}>
-            <Text style={styles.errorTitle}>
-              Não foi possível carregar
-            </Text>
-
-
-            <Text style={styles.errorMessage}>
-              {error}
-            </Text>
-
-
-            <Pressable
-              onPress={handleRetry}
-              accessibilityRole="button"
-              accessibilityLabel={
-                'Tentar carregar as novenas novamente'
-              }
-              style={({ pressed }) => [
-                styles.retryButton,
-
-                pressed &&
-                  styles.pressed,
-              ]}
-            >
-              <Text
-                style={
-                  styles.retryButtonText
-                }
-              >
-                Tentar novamente
-              </Text>
-            </Pressable>
-          </View>
+          <ErrorState
+            title="Não foi possível carregar"
+            message={error}
+            onRetry={handleRetry}
+          />
         ) : null}
 
-
         {loading ? (
-          <View style={styles.loading}>
-            <ActivityIndicator
-              size="large"
-              color={COLORS.primary}
-            />
-
-
-            <Text style={styles.loadingText}>
-              Carregando novenas...
-            </Text>
-          </View>
+          <LoadingState
+            label="Carregando novenas..."
+            cards={3}
+          />
         ) : null}
       </View>
     );
@@ -488,18 +455,12 @@ export default function NovenasScreen({
 
 
     return (
-      <View style={styles.emptyCard}>
-        <Text style={styles.emptyTitle}>
-          Nenhuma novena encontrada
-        </Text>
-
-
-        <Text style={styles.emptyText}>
-          Altere o dia ou a faixa de
-          horário para encontrar outras
-          novenas.
-        </Text>
-      </View>
+      <EmptyState
+          icon="calendar-outline"
+          title="Nenhuma novena encontrada"
+          message="Altere o dia ou a faixa de horário para encontrar outras novenas."
+          compact
+        />
     );
   }
 

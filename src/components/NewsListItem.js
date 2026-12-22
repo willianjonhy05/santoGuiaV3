@@ -2,7 +2,6 @@ import {
   Image,
   Pressable,
   StyleSheet,
-  Text,
   View,
 } from 'react-native';
 
@@ -10,8 +9,12 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 
 import {
   COLORS,
+  RADIUS,
+  SHADOWS,
   SPACING,
 } from '../constants/theme';
+import { mediaUrl } from '../config/api';
+import Text from './AppText';
 
 function formatNewsDate(dateString) {
   if (!dateString) {
@@ -60,7 +63,7 @@ export default function NewsListItem({
       {news.imageUrl ? (
         <Image
           source={{
-            uri: news.imageUrl,
+            uri: mediaUrl(news.imageUrl),
           }}
           resizeMode="cover"
           accessibilityLabel={
@@ -114,8 +117,9 @@ const styles = StyleSheet.create({
     marginBottom: SPACING.md,
     borderWidth: 1,
     borderColor: COLORS.border,
-    borderRadius: 16,
+    borderRadius: RADIUS.md,
     backgroundColor: COLORS.surface,
+    ...SHADOWS.card,
   },
 
   containerPressed: {

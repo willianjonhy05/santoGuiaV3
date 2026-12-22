@@ -1,8 +1,14 @@
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import {
+  ActivityIndicator,
+  Pressable,
+  StyleSheet,
+  View,
+} from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import useLiturgy from '../hooks/useLiturgy';
 import { getLocalDateString } from '../utils/date';
-import { COLORS, RADIUS, SPACING } from '../constants/theme';
+import { COLORS, RADIUS, SHADOWS, SPACING } from '../constants/theme';
+import Text from './AppText';
 
 
 export default function DailyLiturgyPreview({ onPress }) {
@@ -63,6 +69,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS.border,
     backgroundColor: COLORS.surface,
+    ...SHADOWS.soft,
   },
   pressed: {
     opacity: 0.82,

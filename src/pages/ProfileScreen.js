@@ -2,7 +2,6 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  Text,
   View,
 } from 'react-native';
 
@@ -24,15 +23,19 @@ import ScreenContainer
 import ShortcutCard
   from '../components/ShortcutCard';
 
+import Text from '../components/AppText';
+
 import {
   useFavorites,
 } from '../contexts/FavoritesContext';
 
 import {
   COLORS,
+  RADIUS,
+  SHADOWS,
   SPACING,
+  TYPOGRAPHY,
 } from '../constants/theme';
-
 
 export default function ProfileScreen({
   navigation,
@@ -58,7 +61,6 @@ export default function ProfileScreen({
       ? favoriteCelebrations.length
       : 0;
 
-
   const favoritesTitle =
     isReady
       ? (
@@ -68,7 +70,6 @@ export default function ProfileScreen({
       : (
         'Minhas igrejas favoritas'
       );
-
 
   const celebrationsTitle =
     isReady
@@ -80,8 +81,6 @@ export default function ProfileScreen({
         'Celebrações favoritas'
       );
 
-
- 
   return (
     <ScreenContainer>
       <ScrollView
@@ -118,7 +117,6 @@ export default function ProfileScreen({
             }
           />
 
-
           <ShortcutCard
             title={celebrationsTitle}
             icon="calendar-outline"
@@ -128,7 +126,6 @@ export default function ProfileScreen({
               )
             }
           />
-
 
           <ShortcutCard
             title="Mapa de igrejas"
@@ -140,7 +137,6 @@ export default function ProfileScreen({
             }
           />
 
-
           <ShortcutCard
             title="Adorações"
             icon="moon-outline"
@@ -150,7 +146,6 @@ export default function ProfileScreen({
               )
             }
           />
-
 
           <ShortcutCard
             title="Celebrações da Palavra"
@@ -162,7 +157,6 @@ export default function ProfileScreen({
             }
           />
 
-
           <ShortcutCard
             title="Novenas"
             icon="flame-outline"
@@ -173,7 +167,6 @@ export default function ProfileScreen({
             }
           />
 
-
           <ShortcutCard
             title="Confissões"
             icon="hand-left-outline"
@@ -183,7 +176,6 @@ export default function ProfileScreen({
               )
             }
           />
-
 
           <ShortcutCard
             title="Contato"
@@ -271,71 +263,42 @@ export default function ProfileScreen({
   );
 }
 
-
 const styles = StyleSheet.create({
   content: {
-    padding:
-      SPACING.md,
-
-    paddingBottom:
-      SPACING.xl,
+    padding: SPACING.md,
+    paddingBottom: SPACING.xl,
   },
 
   title: {
-    color:
-      COLORS.text,
-
-    fontSize: 28,
-    fontWeight: '900',
+    ...TYPOGRAPHY.screenTitle,
   },
 
   subtitle: {
-    marginTop:
-      SPACING.xs,
-
-    color:
-      COLORS.textMuted,
-
-    lineHeight: 21,
+    marginTop: SPACING.xs,
+    ...TYPOGRAPHY.bodySmall,
   },
 
   links: {
-    marginTop:
-      SPACING.lg,
-
-    gap:
-      SPACING.sm,
+    marginTop: SPACING.lg,
+    gap: SPACING.sm,
   },
 
   socialSection: {
-    marginTop:
-      SPACING.xl,
+    marginTop: SPACING.xl,
   },
 
   sectionTitle: {
-    color:
-      COLORS.text,
-
-    fontSize: 20,
-    fontWeight: '800',
+    ...TYPOGRAPHY.sectionTitle,
   },
 
   sectionSubtitle: {
-    marginTop:
-      SPACING.xs,
-
-    color:
-      COLORS.textMuted,
-
-    lineHeight: 20,
+    marginTop: SPACING.xs,
+    ...TYPOGRAPHY.bodySmall,
   },
 
   socialGrid: {
-    marginTop:
-      SPACING.md,
-
-    gap:
-      SPACING.sm,
+    marginTop: SPACING.md,
+    gap: SPACING.sm,
   },
 
   socialButton: {
@@ -343,21 +306,16 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: SPACING.sm,
-    paddingHorizontal:
-      SPACING.md,
-
+    paddingHorizontal: SPACING.md,
     borderWidth: 1,
-    borderColor:
-      COLORS.border,
-
-    borderRadius: 16,
-    backgroundColor:
-      COLORS.surface,
+    borderColor: COLORS.border,
+    borderRadius: RADIUS.md,
+    backgroundColor: COLORS.surface,
+    ...SHADOWS.soft,
   },
 
   socialButtonPressed: {
     opacity: 0.7,
-
     transform: [
       {
         scale: 0.98,
@@ -370,23 +328,20 @@ const styles = StyleSheet.create({
     height: 42,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 13,
-    backgroundColor:
-      COLORS.background,
+    borderRadius: RADIUS.full,
+    backgroundColor: COLORS.background,
   },
 
   socialName: {
     flex: 1,
-    color:
-      COLORS.text,
-
+    color: COLORS.text,
     fontSize: 16,
     fontWeight: '700',
   },
+
   version: {
-  marginTop: SPACING.sm,
-  color: COLORS.textMuted,
-  fontSize: 13,
-  fontWeight: '600',
-},
+    marginTop: SPACING.sm,
+    ...TYPOGRAPHY.caption,
+    fontWeight: '600',
+  },
 });

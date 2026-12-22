@@ -2,7 +2,6 @@ import {
   Alert,
   Pressable,
   StyleSheet,
-  Text,
   View,
 } from 'react-native';
 
@@ -16,12 +15,14 @@ import Ionicons
 import {
   COLORS,
   RADIUS,
+  SHADOWS,
   SPACING,
 } from '../constants/theme';
 
 import {
   useFavorites,
 } from '../contexts/FavoritesContext';
+import Text from './AppText';
 
 
 function getChurch(celebration) {
@@ -341,6 +342,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border,
     backgroundColor:
       COLORS.surface,
+    ...SHADOWS.soft,
   },
 
   rowPressed: {
@@ -360,7 +362,7 @@ const styles = StyleSheet.create({
   },
 
   time: {
-    color: COLORS.surface,
+    color: COLORS.onPrimary,
     fontWeight: '800',
   },
 
@@ -409,11 +411,11 @@ const styles = StyleSheet.create({
   },
 
   favoriteButton: {
-    width: 40,
-    height: 40,
+    width: 44,
+    height: 44,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 20,
+    borderRadius: RADIUS.full,
     borderWidth: 1,
     borderColor: COLORS.border,
     backgroundColor:

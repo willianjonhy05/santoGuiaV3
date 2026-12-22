@@ -9,7 +9,6 @@ import {
   FlatList,
   Pressable,
   StyleSheet,
-  Text,
   View,
 } from 'react-native';
 
@@ -25,15 +24,23 @@ import SearchBar
 import NextMassItem
   from '../components/NextMassItem';
 
+import Text from '../components/AppText';
+import {
+  EmptyState,
+  LoadingState,
+} from '../components/ScreenState';
+
 import {
   useFavorites,
 } from '../contexts/FavoritesContext';
 
 import {
   COLORS,
+  RADIUS,
+  SHADOWS,
   SPACING,
+  TYPOGRAPHY,
 } from '../constants/theme';
-
 
 function normalizeSearchText(value) {
   return String(value ?? '')
@@ -45,7 +52,6 @@ function normalizeSearchText(value) {
     .trim()
     .toLowerCase();
 }
-
 
 function getCelebrationKey(
   celebration
@@ -64,7 +70,6 @@ function getCelebrationKey(
   );
 }
 
-
 function getChurchSlug(
   celebration
 ) {
@@ -76,7 +81,6 @@ function getChurchSlug(
     null
   );
 }
-
 
 function getChurchName(
   celebration
@@ -90,7 +94,6 @@ function getChurchName(
   );
 }
 
-
 function getCategoryText(
   celebration
 ) {
@@ -101,7 +104,6 @@ function getCategoryText(
     ''
   );
 }
-
 
 function getDayText(
   celebration
@@ -114,7 +116,6 @@ function getDayText(
   );
 }
 
-
 function getTimeText(
   celebration
 ) {
@@ -125,7 +126,6 @@ function getTimeText(
     ''
   );
 }
-
 
 export default function
 FavoriteCelebrationsScreen({
@@ -179,7 +179,6 @@ FavoriteCelebrationsScreen({
       .clearFavoriteCelebrations ??
     favoritesContext
       .clearFavoritesCelebrations;
-
 
   const filteredCelebrations =
     useMemo(() => {
@@ -252,7 +251,6 @@ FavoriteCelebrationsScreen({
       query,
     ]);
 
-
   function openChurch(
     celebration
   ) {
@@ -280,7 +278,6 @@ FavoriteCelebrationsScreen({
       }
     );
   }
-
 
   async function
   handleClearCelebrations() {
@@ -353,7 +350,6 @@ FavoriteCelebrationsScreen({
     }
   }
 
-
   function confirmClearFavorites() {
     if (
       favoriteCelebrations.length ===
@@ -386,7 +382,6 @@ FavoriteCelebrationsScreen({
     );
   }
 
-
   function renderCelebration({
     item,
   }) {
@@ -400,147 +395,49 @@ FavoriteCelebrationsScreen({
     );
   }
 
-
   function renderEmpty() {
     if (query.trim()) {
       return (
         <View style={styles.empty}>
-          <Ionicons
-            name="search-outline"
-            size={48}
-            color={
-              COLORS.textMuted
-            }
+          <EmptyState
+            icon="search-outline"
+            title="Nenhuma celebração encontrada"
+            message="Tente pesquisar pelo nome da celebração, igreja, categoria, dia ou horário."
+            compact
           />
-
-          <Text
-            style={
-              styles.emptyTitle
-            }
-          >
-            Nenhuma celebração encontrada
-          </Text>
-
-          <Text
-            style={
-              styles.emptyText
-            }
-          >
-            Tente pesquisar pelo nome da
-            celebração, igreja, categoria,
-            dia ou horário.
-          </Text>
         </View>
       );
     }
 
     return (
       <View style={styles.empty}>
-        <View
-          style={
-            styles.emptyIcon
-          }
-        >
-          <Ionicons
-            name="calendar-outline"
-            size={43}
-            color={
-              COLORS.primary
-            }
-          />
-
-          <View
-            style={
-              styles.emptyHeart
-            }
-          >
-            <Ionicons
-              name="heart"
-              size={17}
-              color={
-                COLORS.primary
-              }
-            />
-          </View>
-        </View>
-
-        <Text
-          style={
-            styles.emptyTitle
-          }
-        >
-          Nenhuma celebração favorita
-        </Text>
-
-        <Text
-          style={
-            styles.emptyText
-          }
-        >
-          Toque no coração de uma missa,
-          confissão, adoração, novena ou
-          outra celebração para salvá-la
-          e ativar seu lembrete.
-        </Text>
-
-        <Pressable
-          onPress={() =>
+        <EmptyState
+          icon="calendar-outline"
+          title="Nenhuma celebração favorita"
+          message="Toque no coração de uma missa, confissão, adoração, novena ou outra celebração para salvá-la e ativar seu lembrete."
+          actionLabel="Encontrar celebrações"
+          onActionPress={() =>
             navigation.navigate(
               'Missas'
             )
           }
-          style={({ pressed }) => [
-            styles.exploreButton,
-
-            pressed &&
-              styles.pressed,
-          ]}
-        >
-          <Ionicons
-            name="search-outline"
-            size={18}
-            color={
-              COLORS.surface
-            }
-          />
-
-          <Text
-            style={
-              styles.exploreButtonText
-            }
-          >
-            Encontrar celebrações
-          </Text>
-        </Pressable>
+        />
       </View>
     );
   }
-
 
   if (!isReady) {
     return (
       <ScreenContainer>
         <View style={styles.loading}>
-          <ActivityIndicator
-            size="large"
-            color={
-              COLORS.primary
-            }
+          <LoadingState
+            label="Carregando celebrações favoritas..."
+            cards={3}
           />
-
-          <Text
-            style={
-              styles.loadingText
-            }
-          >
-            Carregando celebrações
-            favoritas...
-          </Text>
         </View>
       </ScreenContainer>
     );
   }
-
 
   return (
     <ScreenContainer>
@@ -588,6 +485,10 @@ FavoriteCelebrationsScreen({
                   'celebrações favoritas'
                 )
               }
+              accessibilityState={{
+                disabled: clearing,
+                busy: clearing,
+              }}
               hitSlop={10}
               style={({ pressed }) => [
                 styles.clearButton,
@@ -663,45 +564,30 @@ FavoriteCelebrationsScreen({
   );
 }
 
-
 const styles = StyleSheet.create({
   header: {
-    paddingTop:
-      SPACING.md,
-
-    paddingHorizontal:
-      SPACING.md,
+    paddingTop: SPACING.md,
+    paddingHorizontal: SPACING.md,
   },
 
   titleRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom:
-      SPACING.md,
+    marginBottom: SPACING.md,
   },
 
   titleContent: {
     flex: 1,
-    paddingRight:
-      SPACING.sm,
+    paddingRight: SPACING.sm,
   },
 
   title: {
-    color:
-      COLORS.text,
-
-    fontSize: 28,
-    fontWeight: '900',
+    ...TYPOGRAPHY.screenTitle,
   },
 
   subtitle: {
-    marginTop:
-      SPACING.xs,
-
-    color:
-      COLORS.textMuted,
-
-    fontSize: 14,
+    marginTop: SPACING.xs,
+    ...TYPOGRAPHY.bodySmall,
   },
 
   clearButton: {
@@ -710,23 +596,16 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor:
-      COLORS.border,
-
-    borderRadius: 13,
-    backgroundColor:
-      COLORS.surface,
+    borderColor: COLORS.border,
+    borderRadius: RADIUS.md,
+    backgroundColor: COLORS.surface,
+    ...SHADOWS.soft,
   },
 
   listContent: {
-    paddingHorizontal:
-      SPACING.md,
-
-    paddingTop:
-      SPACING.md,
-
-    paddingBottom:
-      SPACING.xl,
+    paddingHorizontal: SPACING.md,
+    paddingTop: SPACING.md,
+    paddingBottom: SPACING.xl,
   },
 
   emptyListContent: {
@@ -735,109 +614,15 @@ const styles = StyleSheet.create({
 
   loading: {
     flex: 1,
-    alignItems: 'center',
     justifyContent: 'center',
-    padding:
-      SPACING.xl,
-  },
-
-  loadingText: {
-    marginTop:
-      SPACING.md,
-
-    color:
-      COLORS.textMuted,
-
-    fontSize: 14,
-    textAlign: 'center',
+    padding: SPACING.md,
   },
 
   empty: {
     flex: 1,
-    minHeight: 420,
-    alignItems: 'center',
+    minHeight: 360,
     justifyContent: 'center',
-    padding:
-      SPACING.xl,
-  },
-
-  emptyIcon: {
-    position: 'relative',
-    width: 82,
-    height: 82,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: 41,
-    backgroundColor:
-      `${COLORS.primary}12`,
-  },
-
-  emptyHeart: {
-    position: 'absolute',
-    right: 13,
-    bottom: 13,
-    width: 26,
-    height: 26,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 2,
-    borderColor:
-      COLORS.background,
-
-    borderRadius: 13,
-    backgroundColor:
-      COLORS.surface,
-  },
-
-  emptyTitle: {
-    marginTop:
-      SPACING.md,
-
-    color:
-      COLORS.text,
-
-    fontSize: 19,
-    fontWeight: '800',
-    textAlign: 'center',
-  },
-
-  emptyText: {
-    maxWidth: 310,
-    marginTop:
-      SPACING.sm,
-
-    color:
-      COLORS.textMuted,
-
-    fontSize: 14,
-    lineHeight: 21,
-    textAlign: 'center',
-  },
-
-  exploreButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: SPACING.sm,
-    marginTop:
-      SPACING.lg,
-
-    paddingHorizontal:
-      SPACING.lg,
-
-    paddingVertical:
-      SPACING.md,
-
-    borderRadius: 13,
-    backgroundColor:
-      COLORS.primary,
-  },
-
-  exploreButtonText: {
-    color:
-      COLORS.surface,
-
-    fontSize: 14,
-    fontWeight: '800',
+    paddingVertical: SPACING.lg,
   },
 
   pressed: {

@@ -3,7 +3,6 @@ import React from 'react';
 import {
   Pressable,
   StyleSheet,
-  Text,
   View,
 } from 'react-native';
 
@@ -17,6 +16,7 @@ import {
   RADIUS,
   SPACING,
 } from '../constants/theme';
+import Text from './AppText';
 
 
 export default function ChurchMapCardHome({
@@ -28,6 +28,10 @@ export default function ChurchMapCardHome({
     <Pressable
 
       onPress={onPress}
+
+      accessibilityRole="button"
+
+      accessibilityLabel="Encontrar igrejas próximas"
 
       style={({pressed}) => [
 
@@ -43,7 +47,7 @@ export default function ChurchMapCardHome({
 
         <MapPin
           size={32}
-          color={COLORS.surface}
+          color={COLORS.onPrimary}
           strokeWidth={2.4}
         />
 
@@ -117,7 +121,7 @@ const styles = StyleSheet.create({
 
     elevation: 5,
 
-    shadowColor: '#000',
+    shadowColor: COLORS.primaryDark,
 
     shadowOffset: {
       width:0,
@@ -150,9 +154,9 @@ const styles = StyleSheet.create({
 
     height:62,
 
-    borderRadius:31,
+    borderRadius:RADIUS.full,
 
-    backgroundColor:'rgba(255,255,255,0.18)',
+    backgroundColor: COLORS.onPrimarySoft,
 
     alignItems:'center',
 
@@ -172,7 +176,7 @@ const styles = StyleSheet.create({
 
   title: {
 
-    color:COLORS.surface,
+    color:COLORS.onPrimary,
 
     fontSize:17,
 
@@ -185,7 +189,7 @@ const styles = StyleSheet.create({
 
   description: {
 
-    color:'rgba(255,255,255,0.85)',
+    color: COLORS.onPrimaryMuted,
 
     fontSize:13,
 

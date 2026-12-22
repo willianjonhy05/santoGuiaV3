@@ -1,7 +1,6 @@
 import {
   Pressable,
   StyleSheet,
-  Text,
   View,
 } from 'react-native';
 
@@ -9,8 +8,10 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 
 import {
   COLORS,
+  RADIUS,
   SPACING,
 } from '../constants/theme';
+import Text from './AppText';
 
 export default function ConscienceCheckboxItem({
   question,
@@ -65,13 +66,13 @@ const styles = StyleSheet.create({
     padding: SPACING.md,
     borderWidth: 1,
     borderColor: COLORS.border,
-    borderRadius: 12,
+    borderRadius: RADIUS.sm,
     backgroundColor: COLORS.background,
   },
 
   containerChecked: {
     borderColor: COLORS.primary,
-    backgroundColor: `${COLORS.primary}0D`,
+    backgroundColor: COLORS.surfaceMuted,
   },
 
   containerPressed: {
@@ -86,7 +87,7 @@ const styles = StyleSheet.create({
     marginRight: SPACING.sm,
     borderWidth: 2,
     borderColor: COLORS.border,
-    borderRadius: 6,
+    borderRadius: RADIUS.xs,
     backgroundColor: COLORS.surface,
   },
 

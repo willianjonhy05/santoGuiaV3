@@ -1,12 +1,10 @@
 import {
-  ActivityIndicator,
   Alert,
   Image,
   Linking,
   Pressable,
   ScrollView,
   StyleSheet,
-  Text,
   View,
 } from 'react-native';
 
@@ -22,10 +20,22 @@ import {
   getClericBySlug,
 } from '../services/ChurchApi';
 
+import { mediaUrl }
+  from '../config/api';
+
 import {
   COLORS,
+  RADIUS,
+  SHADOWS,
+  SIZES,
   SPACING,
+  TYPOGRAPHY,
 } from '../constants/theme';
+import Text from '../components/AppText';
+import {
+  ErrorState,
+  LoadingState,
+} from '../components/ScreenState';
 
 
 export default function ClericDetailsScreen({
@@ -258,65 +268,31 @@ export default function ClericDetailsScreen({
 
 
   if (!cleric && loading) {
-    return <LoadingState />;
-  }
-
-
-  if (!cleric) {
     return (
-      <View
-        style={
-          styles.stateContainer
-        }
-      >
-        <Ionicons
-          name="alert-circle-outline"
-          size={46}
-          color={COLORS.primary}
+      <View style={styles.stateContainer}>
+        <LoadingState
+          label="Carregando informações..."
+          cards={3}
         />
-
-        <Text
-          style={
-            styles.stateTitle
-          }
-        >
-          Não foi possível carregar
-        </Text>
-
-        <Text
-          style={
-            styles.stateText
-          }
-        >
-          {
-            error ||
-            'Tente novamente em instantes.'
-          }
-        </Text>
-
-        <Pressable
-          onPress={() =>
-            loadCleric()
-          }
-          style={({ pressed }) => [
-            styles.retryButton,
-
-            pressed &&
-            styles.pressed,
-          ]}
-        >
-          <Text
-            style={
-              styles.retryButtonText
-            }
-          >
-            Tentar novamente
-          </Text>
-        </Pressable>
       </View>
     );
   }
 
+  if (!cleric) {
+    return (
+      <View style={styles.stateContainer}>
+        <ErrorState
+          icon="alert-circle-outline"
+          title="Não foi possível carregar"
+          message={
+            error ||
+            'Tente novamente em instantes.'
+          }
+          onRetry={() => loadCleric()}
+        />
+      </View>
+    );
+  }
 
   const badges = [
     cleric.paroco
@@ -357,7 +333,9 @@ export default function ClericDetailsScreen({
               <Image
                 source={{
                   uri:
-                    cleric.foto_url,
+                    mediaUrl(
+                      cleric.foto_url
+                    ),
                 }}
                 style={
                   styles.photo
@@ -686,30 +664,6 @@ export default function ClericDetailsScreen({
           : null
       }
     </ScrollView>
-  );
-}
-
-
-function LoadingState() {
-  return (
-    <View
-      style={
-        styles.stateContainer
-      }
-    >
-      <ActivityIndicator
-        size="large"
-        color={COLORS.primary}
-      />
-
-      <Text
-        style={
-          styles.stateText
-        }
-      >
-        Carregando informações...
-      </Text>
-    </View>
   );
 }
 
@@ -1058,8 +1012,7 @@ const styles =
       padding: SPACING.xl,
 
       backgroundColor:
-        COLORS.background ||
-        COLORS.surface,
+        COLORS.background,
     },
 
     stateTitle: {
@@ -1084,15 +1037,14 @@ const styles =
         SPACING.lg,
       paddingVertical:
         SPACING.sm,
-      borderRadius: 12,
+      borderRadius: RADIUS.sm,
       backgroundColor:
         COLORS.primary,
     },
 
     retryButtonText: {
       color:
-        COLORS.onPrimary ||
-        '#FFFFFF',
+        COLORS.onPrimary,
       fontSize: 14,
       fontWeight: '800',
     },
@@ -1105,7 +1057,7 @@ const styles =
     photo: {
       width: '100%',
       aspectRatio: 16 / 9,
-      borderRadius: 20,
+      borderRadius: RADIUS.md,
       backgroundColor:
         COLORS.border,
     },
@@ -1115,7 +1067,7 @@ const styles =
       aspectRatio: 16 / 9,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: 20,
+      borderRadius: RADIUS.md,
       backgroundColor:
         COLORS.surface,
       borderWidth: 1,
@@ -1131,7 +1083,7 @@ const styles =
       alignItems: 'center',
       paddingHorizontal: 11,
       paddingVertical: 7,
-      borderRadius: 999,
+      borderRadius: RADIUS.full,
       backgroundColor:
         COLORS.surface,
       borderWidth: 1,
@@ -1143,7 +1095,7 @@ const styles =
       width: 8,
       height: 8,
       marginRight: 6,
-      borderRadius: 4,
+      borderRadius: RADIUS.full,
       backgroundColor:
         COLORS.primary,
     },
@@ -1159,10 +1111,8 @@ const styles =
     },
 
     name: {
-      color: COLORS.text,
-      fontSize: 28,
-      lineHeight: 34,
-      fontWeight: '900',
+      ...TYPOGRAPHY.screenTitle,
+      marginTop: SPACING.xs,
     },
 
     title: {
@@ -1184,7 +1134,7 @@ const styles =
       margin: 3,
       paddingHorizontal: 10,
       paddingVertical: 6,
-      borderRadius: 999,
+      borderRadius: RADIUS.full,
       backgroundColor:
         COLORS.surface,
       borderWidth: 1,
@@ -1201,12 +1151,13 @@ const styles =
     section: {
       marginTop: SPACING.lg,
       overflow: 'hidden',
-      borderRadius: 16,
+      borderRadius: RADIUS.md,
       backgroundColor:
         COLORS.surface,
       borderWidth: 1,
       borderColor:
         COLORS.border,
+      ...SHADOWS.soft,
     },
 
     sectionHeader: {
@@ -1222,7 +1173,7 @@ const styles =
       alignItems: 'center',
       justifyContent: 'center',
       marginRight: SPACING.sm,
-      borderRadius: 10,
+      borderRadius: RADIUS.sm,
       backgroundColor:
         COLORS.border,
     },
@@ -1279,6 +1230,7 @@ const styles =
     },
 
     contactButton: {
+      minHeight: SIZES.touchTarget,
       flexGrow: 1,
       flexBasis: '45%',
       minWidth: 145,
@@ -1286,7 +1238,7 @@ const styles =
       alignItems: 'center',
       margin: 4,
       padding: SPACING.sm,
-      borderRadius: 13,
+      borderRadius: RADIUS.md,
 
       backgroundColor:
         COLORS.background ||
@@ -1303,7 +1255,7 @@ const styles =
       alignItems: 'center',
       justifyContent: 'center',
       marginRight: SPACING.sm,
-      borderRadius: 11,
+      borderRadius: RADIUS.sm,
       backgroundColor:
         COLORS.surface,
     },

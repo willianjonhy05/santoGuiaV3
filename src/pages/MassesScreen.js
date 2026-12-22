@@ -1,10 +1,7 @@
 import {
-  ActivityIndicator,
   Alert,
   FlatList,
-  Pressable,
   StyleSheet,
-  Text,
   View,
 } from 'react-native';
 
@@ -36,6 +33,13 @@ import {
   RADIUS,
   SPACING,
 } from '../constants/theme';
+import Text from '../components/AppText';
+import {
+  EmptyState,
+  ErrorState,
+  InlineLoading,
+  LoadingState,
+} from '../components/ScreenState';
 
 
 
@@ -665,62 +669,26 @@ export default function MassesScreen({
         ) : null}
 
         {error ? (
-          <View style={styles.errorCard}>
-            <Text style={styles.errorTitle}>
-              Não foi possível carregar
-            </Text>
-
-            <Text
-              style={
-                styles.errorMessage
-              }
-            >
-              {error}
-            </Text>
-
-            <Pressable
-              onPress={() =>
-                loadMasses(
-                  appliedFilters,
-                  {
-                    page: 1,
-                    mode: 'initial',
-                  }
-                )
-              }
-              style={({ pressed }) => [
-                styles.retryButton,
-
-                pressed &&
-                styles.pressed,
-              ]}
-            >
-              <Text
-                style={
-                  styles.retryButtonText
+          <ErrorState
+            title="Não foi possível carregar"
+            message={error}
+            onRetry={() =>
+              loadMasses(
+                appliedFilters,
+                {
+                  page: 1,
+                  mode: 'initial',
                 }
-              >
-                Tentar novamente
-              </Text>
-            </Pressable>
-          </View>
+              )
+            }
+          />
         ) : null}
 
         {loading ? (
-          <View style={styles.loading}>
-            <ActivityIndicator
-              size="large"
-              color={COLORS.primary}
-            />
-
-            <Text
-              style={
-                styles.loadingText
-              }
-            >
-              Carregando missas...
-            </Text>
-          </View>
+          <LoadingState
+            label="Carregando missas..."
+            cards={3}
+          />
         ) : null}
       </View>
     );
@@ -733,17 +701,12 @@ export default function MassesScreen({
     }
 
     return (
-      <View style={styles.emptyCard}>
-        <Text style={styles.emptyTitle}>
-          Nenhuma missa encontrada
-        </Text>
-
-        <Text style={styles.emptyText}>
-          Altere o dia ou a faixa de
-          horário para encontrar outras
-          celebrações.
-        </Text>
-      </View>
+      <EmptyState
+          icon="calendar-outline"
+          title="Nenhuma missa encontrada"
+          message="Altere o dia ou a faixa de horário para encontrar outras celebrações."
+          compact
+        />
     );
   }
 
@@ -751,57 +714,18 @@ export default function MassesScreen({
   function renderFooter() {
     if (loadingMore) {
       return (
-        <View style={styles.loadingMore}>
-          <ActivityIndicator
-            color={COLORS.primary}
-          />
-
-          <Text
-            style={
-              styles.loadingMoreText
-            }
-          >
-            Carregando mais missas...
-          </Text>
-        </View>
+        <InlineLoading label="Carregando mais missas..." />
       );
     }
 
     if (loadMoreError) {
       return (
-        <View
-          style={
-            styles.loadMoreErrorCard
-          }
-        >
-          <Text
-            style={
-              styles.loadMoreErrorText
-            }
-          >
-            {loadMoreError}
-          </Text>
-
-          <Pressable
-            onPress={
-              handleRetryLoadMore
-            }
-            style={({ pressed }) => [
-              styles.retryMoreButton,
-
-              pressed &&
-              styles.pressed,
-            ]}
-          >
-            <Text
-              style={
-                styles.retryMoreButtonText
-              }
-            >
-              Tentar novamente
-            </Text>
-          </Pressable>
-        </View>
+        <ErrorState
+          compact
+          title="Não foi possível carregar mais"
+          message={loadMoreError}
+          onRetry={handleRetryLoadMore}
+        />
       );
     }
 

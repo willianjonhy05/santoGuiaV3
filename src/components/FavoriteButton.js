@@ -1,20 +1,33 @@
 import { Pressable, StyleSheet } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { COLORS } from '../constants/theme';
+import {
+  COLORS,
+  RADIUS,
+  SHADOWS,
+  SIZES,
+} from '../constants/theme';
 
 export default function FavoriteButton({ isFavorite, onPress }) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={isFavorite ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}
+      accessibilityLabel={
+        isFavorite
+          ? 'Remover dos favoritos'
+          : 'Adicionar aos favoritos'
+      }
+      accessibilityState={{ selected: Boolean(isFavorite) }}
       onPress={onPress}
-      hitSlop={10}
-      style={styles.button}
+      hitSlop={6}
+      style={({ pressed }) => [
+        styles.button,
+        pressed && styles.pressed,
+      ]}
     >
       <Ionicons
         name={isFavorite ? 'heart' : 'heart-outline'}
-        size={25}
-        color={isFavorite ? COLORS.danger : COLORS.textMuted}
+        size={22}
+        color={isFavorite ? COLORS.danger : COLORS.primary}
       />
     </Pressable>
   );
@@ -22,6 +35,17 @@ export default function FavoriteButton({ isFavorite, onPress }) {
 
 const styles = StyleSheet.create({
   button: {
-    padding: 4,
+    width: SIZES.touchTarget,
+    height: SIZES.touchTarget,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: RADIUS.full,
+    backgroundColor: COLORS.surface,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    ...SHADOWS.soft,
+  },
+  pressed: {
+    opacity: 0.75,
   },
 });

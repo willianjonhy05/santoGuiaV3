@@ -1,5 +1,6 @@
-const POSTS_API_URL =
-  'https://arquidiocesedeteresina.org.br/wp-json/wp/v2/posts/';
+import { NEWS_API_BASE_URL } from '../config/api';
+
+const POSTS_API_URL = NEWS_API_BASE_URL;
 
 const REQUEST_TIMEOUT = 15000;
 

@@ -1,7 +1,6 @@
 import {
   Pressable,
   StyleSheet,
-  Text,
   View,
 } from 'react-native';
 
@@ -11,8 +10,10 @@ import Ionicons
 import {
   COLORS,
   RADIUS,
+  SHADOWS,
   SPACING,
 } from '../constants/theme';
+import Text from './AppText';
 
 
 export default function PrayerRowItem({
@@ -93,6 +94,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor:
       COLORS.border,
+    ...SHADOWS.soft,
   },
 
   iconBox: {
@@ -100,9 +102,9 @@ const styles = StyleSheet.create({
     height: 42,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 21,
+    borderRadius: RADIUS.full,
     backgroundColor:
-      '#F4E7E9',
+      COLORS.goldSoft,
   },
 
   content: {

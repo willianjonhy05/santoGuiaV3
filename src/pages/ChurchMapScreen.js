@@ -4,7 +4,7 @@ import {
   useMemo,
   useRef,
   useState,
-} from 'react';
+  } from 'react';
 
 import {
   ActivityIndicator,
@@ -13,7 +13,6 @@ import {
   Linking,
   Pressable,
   StyleSheet,
-  Text,
   useWindowDimensions,
   View,
 } from 'react-native';
@@ -40,8 +39,15 @@ import {
 
 import {
   COLORS,
+  RADIUS,
+  SHADOWS,
   SPACING,
 } from '../constants/theme';
+import Text from '../components/AppText';
+import {
+  ErrorState,
+  LoadingState,
+} from '../components/ScreenState';
 
 const OSM_COPYRIGHT_URL =
   'https://www.openstreetmap.org/copyright';
@@ -642,19 +648,10 @@ export default function ChurchMapScreen() {
   ) {
     return (
       <View style={styles.stateContainer}>
-        <ActivityIndicator
-          size="large"
-          color={COLORS.primary}
+        <LoadingState
+          label="Carregando igrejas..."
+          cards={2}
         />
-
-        <Text style={styles.stateTitle}>
-          Carregando igrejas...
-        </Text>
-
-        <Text style={styles.stateText}>
-          Procurando dados salvos no
-          aparelho.
-        </Text>
       </View>
     );
   }
@@ -665,38 +662,12 @@ export default function ChurchMapScreen() {
   ) {
     return (
       <View style={styles.stateContainer}>
-        <Ionicons
-          name="map-outline"
-          size={52}
-          color={COLORS.primary}
+        <ErrorState
+          icon="map-outline"
+          title="Não foi possível carregar"
+          message={error}
+          onRetry={refreshChurches}
         />
-
-        <Text style={styles.stateTitle}>
-          Não foi possível carregar
-        </Text>
-
-        <Text style={styles.stateText}>
-          {error}
-        </Text>
-
-        <Pressable
-          onPress={
-            refreshChurches
-          }
-          style={({ pressed }) => [
-            styles.retryButton,
-            pressed &&
-            styles.buttonPressed,
-          ]}
-        >
-          <Text
-            style={
-              styles.retryButtonText
-            }
-          >
-            Tentar novamente
-          </Text>
-        </Pressable>
       </View>
     );
   }
@@ -784,6 +755,7 @@ export default function ChurchMapScreen() {
             onPress={
               centerOnUser
             }
+            accessibilityRole="button"
             accessibilityLabel="Centralizar em minha localização"
             style={({ pressed }) => [
               styles.mapActionButton,
@@ -804,6 +776,7 @@ export default function ChurchMapScreen() {
             refreshChurches
           }
           disabled={refreshing}
+          accessibilityRole="button"
           accessibilityLabel="Atualizar lista de igrejas"
           style={({ pressed }) => [
             styles.mapActionButton,
@@ -828,6 +801,8 @@ export default function ChurchMapScreen() {
 
       {mapError ? (
         <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Tentar carregar o mapa novamente"
           onPress={() => {
             setMapError(null);
             setMapReady(false);
@@ -976,7 +951,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor:
-      `${COLORS.background}E8`,
+      COLORS.surfaceTranslucent,
   },
 
   mapLoadingText: {
@@ -997,9 +972,10 @@ const styles = StyleSheet.create({
     padding: SPACING.md,
     borderWidth: 1,
     borderColor: COLORS.border,
-    borderRadius: 16,
+    borderRadius: RADIUS.md,
     backgroundColor:
       COLORS.surface,
+    ...SHADOWS.card,
   },
 
   summaryContent: {
@@ -1035,9 +1011,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderWidth: 1,
     borderColor: COLORS.border,
-    borderRadius: 14,
+    borderRadius: RADIUS.md,
     backgroundColor:
       COLORS.surface,
+    ...SHADOWS.soft,
   },
 
   mapErrorBanner: {
@@ -1052,9 +1029,10 @@ const styles = StyleSheet.create({
     padding: SPACING.sm,
     borderWidth: 1,
     borderColor: COLORS.border,
-    borderRadius: 12,
+    borderRadius: RADIUS.sm,
     backgroundColor:
       COLORS.surface,
+    ...SHADOWS.soft,
   },
 
   mapErrorText: {
@@ -1076,9 +1054,10 @@ const styles = StyleSheet.create({
     padding: SPACING.sm,
     borderWidth: 1,
     borderColor: COLORS.border,
-    borderRadius: 12,
+    borderRadius: RADIUS.sm,
     backgroundColor:
       COLORS.surface,
+    ...SHADOWS.soft,
   },
 
   syncWarningText: {
@@ -1095,13 +1074,13 @@ const styles = StyleSheet.create({
     bottom: 178,
     paddingHorizontal: 7,
     paddingVertical: 4,
-    borderRadius: 6,
+    borderRadius: RADIUS.xs,
     backgroundColor:
-      'rgba(255,255,255,0.92)',
+      COLORS.surfaceTranslucent,
   },
 
   attributionText: {
-    color: '#333333',
+    color: COLORS.text,
     fontSize: 10,
     fontWeight: '600',
   },
@@ -1148,13 +1127,13 @@ const styles = StyleSheet.create({
     marginTop: SPACING.lg,
     paddingHorizontal: SPACING.lg,
     paddingVertical: SPACING.md,
-    borderRadius: 12,
+    borderRadius: RADIUS.sm,
     backgroundColor:
       COLORS.primary,
   },
 
   retryButtonText: {
-    color: COLORS.surface,
+    color: COLORS.onPrimary,
     fontWeight: '800',
   },
 

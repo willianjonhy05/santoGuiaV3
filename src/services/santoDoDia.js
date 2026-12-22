@@ -1,5 +1,10 @@
+import {
+  API_BASE_URL,
+  mediaUrl,
+} from '../config/api';
+
 const SANTO_DO_DIA_API_URL =
-  'https://api.missaemteresina.com.br/api/santo-do-dia/';
+  `${API_BASE_URL}/santo-do-dia/`;
 
 const REQUEST_TIMEOUT = 15000;
 
@@ -147,7 +152,7 @@ function normalizeSaintData(responseData) {
     imagem_url:
       typeof data.imagem_url === 'string' &&
       data.imagem_url.trim()
-        ? data.imagem_url.trim()
+        ? mediaUrl(data.imagem_url.trim())
         : null,
 
     imagem_alt:

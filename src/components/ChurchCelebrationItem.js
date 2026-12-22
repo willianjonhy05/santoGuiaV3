@@ -2,7 +2,6 @@ import {
   Alert,
   Pressable,
   StyleSheet,
-  Text,
   View,
 } from 'react-native';
 
@@ -20,8 +19,11 @@ import {
 
 import {
   COLORS,
+  RADIUS,
+  SHADOWS,
   SPACING,
 } from '../constants/theme';
+import Text from './AppText';
 
 
 function buildTimeText(
@@ -369,9 +371,10 @@ const styles = StyleSheet.create({
     padding: SPACING.md,
     borderWidth: 1,
     borderColor: COLORS.border,
-    borderRadius: 14,
+    borderRadius: RADIUS.md,
     backgroundColor:
       COLORS.surface,
+    ...SHADOWS.soft,
   },
 
   icon: {
@@ -380,9 +383,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: SPACING.sm,
-    borderRadius: 12,
+    borderRadius: RADIUS.sm,
     backgroundColor:
-      `${COLORS.primary}12`,
+      COLORS.background,
   },
 
   content: {
@@ -421,7 +424,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginTop: -7,
     marginRight: -7,
-    borderRadius: 20,
+    borderRadius: RADIUS.full,
   },
 
   favoriteButtonActive: {
@@ -470,9 +473,8 @@ const styles = StyleSheet.create({
     marginTop: SPACING.sm,
     paddingHorizontal: SPACING.sm,
     paddingVertical: SPACING.xs,
-    borderRadius: 999,
-    backgroundColor:
-      `${COLORS.primary}12`,
+    borderRadius: RADIUS.full,
+    backgroundColor: COLORS.goldSoft,
   },
 
   badgeText: {

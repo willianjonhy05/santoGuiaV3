@@ -2,16 +2,20 @@ import {
   Image,
   Pressable,
   StyleSheet,
-  Text,
   View,
 } from 'react-native';
 
 import Ionicons from '@expo/vector-icons/Ionicons';
 
+import { mediaUrl } from '../config/api';
+
 import {
   COLORS,
+  RADIUS,
+  SHADOWS,
   SPACING,
 } from '../constants/theme';
+import Text from './AppText';
 
 
 export default function ClericCard({
@@ -22,6 +26,8 @@ export default function ClericCard({
   return (
     <Pressable
       onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={`Ver detalhes de ${cleric.nome}`}
       style={({pressed})=>[
         styles.card,
         pressed && {
@@ -34,7 +40,7 @@ export default function ClericCard({
         cleric.foto_url ? (
           <Image
             source={{
-              uri: cleric.foto_url
+              uri: mediaUrl(cleric.foto_url)
             }}
             style={styles.photo}
             resizeMode="cover"
@@ -104,25 +110,26 @@ const styles = StyleSheet.create({
     flexDirection:'row',
     alignItems:'center',
     padding:SPACING.md,
-    marginBottom:SPACING.sm,
-    borderRadius:16,
+    marginBottom:SPACING.md,
+    borderRadius: RADIUS.md,
     backgroundColor:COLORS.surface,
     borderWidth:1,
     borderColor:COLORS.border,
+    ...SHADOWS.soft,
   },
 
 
   photo:{
     width:70,
     height:70,
-    borderRadius:35,
+    borderRadius: RADIUS.full,
   },
 
 
   photoFallback:{
     width:70,
     height:70,
-    borderRadius:35,
+    borderRadius: RADIUS.full,
     alignItems:'center',
     justifyContent:'center',
     backgroundColor:COLORS.border,

@@ -1,10 +1,20 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import {
+  Pressable,
+  StyleSheet,
+  View,
+} from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { COLORS, RADIUS, SPACING } from '../constants/theme';
+import { COLORS, RADIUS, SHADOWS, SPACING } from '../constants/theme';
+import Text from './AppText';
 
 export default function MassTimeCard({ mass, onPress }) {
   return (
-    <Pressable style={styles.card} onPress={onPress}>
+    <Pressable
+      style={styles.card}
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={`Missa às ${mass.time} em ${mass.churchName}`}
+    >
       <View style={styles.timeColumn}>
         <Text style={styles.time}>{mass.time}</Text>
         <Text style={styles.label}>Hoje</Text>
@@ -29,6 +39,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.surface,
     borderWidth: 1,
     borderColor: COLORS.border,
+    ...SHADOWS.soft,
   },
   timeColumn: {
     width: 62,

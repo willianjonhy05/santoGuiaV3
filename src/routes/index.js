@@ -55,7 +55,7 @@ import ClericDetailsScreen
 import ChurchMapScreen
   from '../pages/ChurchMapScreen';
 
-import { COLORS } from '../constants/theme';
+import { COLORS, FONTS } from '../constants/theme';
 
 const Tab = createBottomTabNavigator();
 const RootStack = createNativeStackNavigator();
@@ -80,16 +80,26 @@ function MainTabs() {
         tabBarHideOnKeyboard: true,
 
         tabBarStyle: {
-          height: 66,
-          paddingTop: 6,
-          paddingBottom: 8,
+          height: 68,
+          paddingTop: 8,
+          paddingBottom: 10,
+          borderTopWidth: 1,
           borderTopColor: COLORS.border,
           backgroundColor: COLORS.surface,
+          shadowColor: COLORS.shadow,
+          shadowOffset: { width: 0, height: -2 },
+          shadowOpacity: 0.06,
+          shadowRadius: 8,
+          elevation: 8,
         },
 
         tabBarLabelStyle: {
-          fontSize: 12,
-          fontWeight: '600',
+          fontSize: 11,
+          fontFamily: FONTS.semibold,
+        },
+
+        tabBarItemStyle: {
+          minHeight: 48,
         },
 
         tabBarIcon: ({ focused, color, size }) => {
@@ -144,6 +154,7 @@ const navigationTheme = {
     card: COLORS.surface,
     text: COLORS.text,
     border: COLORS.border,
+    notification: COLORS.accent,
   },
 };
 
@@ -300,7 +311,7 @@ export default function Routes() {
       <RootStack.Navigator
         screenOptions={{
           headerTintColor:
-            COLORS.surface,
+            COLORS.onPrimary,
 
           headerStyle: {
             backgroundColor:
@@ -308,8 +319,15 @@ export default function Routes() {
           },
 
           headerTitleStyle: {
-            fontWeight: '700',
+            fontFamily: FONTS.headingSemiBold,
+            fontSize: 20,
+            color: COLORS.onPrimary,
           },
+
+          headerTitleAlign: 'center',
+          headerShadowVisible: false,
+          headerBackButtonDisplayMode: 'minimal',
+          statusBarStyle: 'light',
 
           contentStyle: {
             backgroundColor:

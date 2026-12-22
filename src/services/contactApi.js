@@ -1,5 +1,7 @@
+import { API_BASE_URL } from '../config/api';
+
 const CONTACT_API_URL =
-  'https://api.missaemteresina.com.br/api/contatos/';
+  `${API_BASE_URL}/contatos/`;
 
 const REQUEST_TIMEOUT = 15000;
 

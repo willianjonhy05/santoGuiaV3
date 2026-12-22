@@ -1,5 +1,7 @@
-const API_BASE_URL =
-  'https://api.missaemteresina.com.br/api';
+import {
+  API_BASE_URL,
+  mediaUrl,
+} from '../config/api';
 
 const REQUEST_TIMEOUT = 15000;
 
@@ -244,8 +246,10 @@ function normalizeCleric(data) {
       ),
 
     foto_url:
-      normalizeText(
-        data.foto_url
+      mediaUrl(
+        normalizeText(
+          data.foto_url
+        )
       ),
 
     detalhe_url:
@@ -341,8 +345,10 @@ function normalizeChurch(data) {
       ),
 
     imagem_url:
-      normalizeText(
-        data.imagem_url
+      mediaUrl(
+        normalizeText(
+          data.imagem_url
+        )
       ),
 
     telefone:

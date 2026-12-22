@@ -4,12 +4,10 @@ import {
 } from 'react';
 
 import {
-  ActivityIndicator,
   Alert,
   FlatList,
   Pressable,
   StyleSheet,
-  Text,
   View,
 } from 'react-native';
 
@@ -24,13 +22,22 @@ import SearchBar
 import ChurchListItem
   from '../components/ChurchListItem';
 
+import Text from '../components/AppText';
+import {
+  EmptyState,
+  LoadingState,
+} from '../components/ScreenState';
+
 import {
   useFavorites,
 } from '../contexts/FavoritesContext';
 
 import {
   COLORS,
+  RADIUS,
+  SHADOWS,
   SPACING,
+  TYPOGRAPHY,
 } from '../constants/theme';
 
 export default function FavoritesScreen({
@@ -110,14 +117,10 @@ export default function FavoritesScreen({
     return (
       <ScreenContainer>
         <View style={styles.loading}>
-          <ActivityIndicator
-            size="large"
-            color={COLORS.primary}
+          <LoadingState
+            label="Carregando favoritos..."
+            cards={3}
           />
-
-          <Text style={styles.loadingText}>
-            Carregando favoritos...
-          </Text>
         </View>
       </ScreenContainer>
     );
@@ -203,75 +206,28 @@ export default function FavoritesScreen({
         }
         keyboardShouldPersistTaps="handled"
         ListEmptyComponent={
-          query.trim() ? (
-            <View style={styles.empty}>
-              <Ionicons
-                name="search-outline"
-                size={48}
-                color={COLORS.textMuted}
+          <View style={styles.empty}>
+            {query.trim() ? (
+              <EmptyState
+                icon="search-outline"
+                title="Nenhuma favorita encontrada"
+                message="Tente pesquisar por outro nome ou bairro."
+                compact
               />
-
-              <Text style={styles.emptyTitle}>
-                Nenhuma favorita encontrada
-              </Text>
-
-              <Text style={styles.emptyText}>
-                Tente pesquisar por outro
-                nome ou bairro.
-              </Text>
-            </View>
-          ) : (
-            <View style={styles.empty}>
-              <View
-                style={
-                  styles.emptyIcon
-                }
-              >
-                <Ionicons
-                  name="heart-outline"
-                  size={45}
-                  color={COLORS.primary}
-                />
-              </View>
-
-              <Text style={styles.emptyTitle}>
-                Nenhuma igreja favorita
-              </Text>
-
-              <Text style={styles.emptyText}>
-                Toque no coração de uma
-                igreja para adicioná-la à
-                sua lista de favoritas.
-              </Text>
-
-              <Pressable
-                onPress={() =>
+            ) : (
+              <EmptyState
+                icon="heart-outline"
+                title="Nenhuma igreja favorita"
+                message="Toque no coração de uma igreja para adicioná-la à sua lista de favoritas."
+                actionLabel="Encontrar igrejas"
+                onActionPress={() =>
                   navigation.navigate(
                     'Igrejas'
                   )
                 }
-                style={({ pressed }) => [
-                  styles.exploreButton,
-                  pressed &&
-                    styles.pressed,
-                ]}
-              >
-                <Ionicons
-                  name="business-outline"
-                  size={18}
-                  color={COLORS.surface}
-                />
-
-                <Text
-                  style={
-                    styles.exploreButtonText
-                  }
-                >
-                  Encontrar igrejas
-                </Text>
-              </Pressable>
-            </View>
-          )
+              />
+            )}
+          </View>
         }
       />
     </ScreenContainer>
@@ -292,18 +248,16 @@ const styles = StyleSheet.create({
 
   titleContent: {
     flex: 1,
+    paddingRight: SPACING.sm,
   },
 
   title: {
-    color: COLORS.text,
-    fontSize: 28,
-    fontWeight: '900',
+    ...TYPOGRAPHY.screenTitle,
   },
 
   subtitle: {
     marginTop: SPACING.xs,
-    color: COLORS.textMuted,
-    fontSize: 14,
+    ...TYPOGRAPHY.bodySmall,
   },
 
   clearButton: {
@@ -313,9 +267,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderWidth: 1,
     borderColor: COLORS.border,
-    borderRadius: 13,
-    backgroundColor:
-      COLORS.surface,
+    borderRadius: RADIUS.md,
+    backgroundColor: COLORS.surface,
+    ...SHADOWS.soft,
   },
 
   listContent: {
@@ -330,68 +284,15 @@ const styles = StyleSheet.create({
 
   loading: {
     flex: 1,
-    alignItems: 'center',
     justifyContent: 'center',
-    padding: SPACING.xl,
-  },
-
-  loadingText: {
-    marginTop: SPACING.md,
-    color: COLORS.textMuted,
-    fontSize: 14,
+    padding: SPACING.md,
   },
 
   empty: {
     flex: 1,
-    minHeight: 420,
-    alignItems: 'center',
+    minHeight: 360,
     justifyContent: 'center',
-    padding: SPACING.xl,
-  },
-
-  emptyIcon: {
-    width: 82,
-    height: 82,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: 41,
-    backgroundColor:
-      `${COLORS.primary}12`,
-  },
-
-  emptyTitle: {
-    marginTop: SPACING.md,
-    color: COLORS.text,
-    fontSize: 19,
-    fontWeight: '800',
-    textAlign: 'center',
-  },
-
-  emptyText: {
-    maxWidth: 290,
-    marginTop: SPACING.sm,
-    color: COLORS.textMuted,
-    fontSize: 14,
-    lineHeight: 21,
-    textAlign: 'center',
-  },
-
-  exploreButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: SPACING.sm,
-    marginTop: SPACING.lg,
-    paddingHorizontal: SPACING.lg,
-    paddingVertical: SPACING.md,
-    borderRadius: 13,
-    backgroundColor:
-      COLORS.primary,
-  },
-
-  exploreButtonText: {
-    color: COLORS.surface,
-    fontSize: 14,
-    fontWeight: '800',
+    paddingVertical: SPACING.lg,
   },
 
   pressed: {

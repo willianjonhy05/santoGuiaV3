@@ -1,21 +1,26 @@
-import { useState } from 'react';
+import {
+  useState } from 'react';
 
 import {
   Image,
   Linking,
   Pressable,
   StyleSheet,
-  Text,
   useWindowDimensions,
   View,
 } from 'react-native';
 
 import RenderHtml from 'react-native-render-html';
 
+import { mediaUrl } from '../config/api';
+
 import {
   COLORS,
+  RADIUS,
+  SHADOWS,
   SPACING,
 } from '../constants/theme';
+import Text from './AppText';
 
 function formatDate(dateString) {
   if (!dateString) {
@@ -94,7 +99,7 @@ export default function SaintOfDayContent({
         <View style={styles.imageContainer}>
           <Image
             source={{
-              uri: saint.imagem_url,
+              uri: mediaUrl(saint.imagem_url),
             }}
             onLoad={({
               nativeEvent: {
@@ -157,6 +162,8 @@ export default function SaintOfDayContent({
       {saint.fonte_url ? (
         <Pressable
           onPress={handleOpenSource}
+          accessibilityRole="link"
+          accessibilityLabel="Abrir conteúdo original do santo do dia"
           style={({ pressed }) => [
             styles.sourceButton,
             pressed &&
@@ -263,14 +270,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
-    borderRadius: 18,
+    borderRadius: RADIUS.lg,
     backgroundColor: COLORS.border,
   },
 
   image: {
     height: '100%',
     maxWidth: '100%',
-    borderRadius: 18,
+    borderRadius: RADIUS.lg,
   },
 
   imageFallback: {
@@ -280,7 +287,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderWidth: 1,
     borderColor: COLORS.border,
-    borderRadius: 18,
+    borderRadius: RADIUS.lg,
     backgroundColor: COLORS.surface,
   },
 
@@ -299,8 +306,9 @@ const styles = StyleSheet.create({
     padding: SPACING.md,
     borderWidth: 1,
     borderColor: COLORS.border,
-    borderRadius: 18,
+    borderRadius: RADIUS.lg,
     backgroundColor: COLORS.surface,
+    ...SHADOWS.soft,
   },
 
   htmlBase: {
@@ -316,7 +324,7 @@ const styles = StyleSheet.create({
     paddingVertical: SPACING.md,
     borderWidth: 1,
     borderColor: COLORS.primary,
-    borderRadius: 12,
+    borderRadius: RADIUS.full,
   },
 
   sourceButtonPressed: {

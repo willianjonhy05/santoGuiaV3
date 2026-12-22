@@ -2,10 +2,9 @@ import {
   useCallback,
   useEffect,
   useState,
-} from 'react';
+  } from 'react';
 
 import {
-  ActivityIndicator,
   Alert,
   Image,
   Linking,
@@ -13,7 +12,6 @@ import {
   RefreshControl,
   ScrollView,
   StyleSheet,
-  Text,
   View,
 } from 'react-native';
 
@@ -26,6 +24,9 @@ import ChurchCelebrationItem
 import ClericCard
   from '../components/ClericCard';
 
+import { mediaUrl }
+  from '../config/api';
+
 import {
   buildChurchMapUrl,
   ChurchApiError,
@@ -35,8 +36,18 @@ import {
 
 import {
   COLORS,
+  RADIUS,
+  SHADOWS,
+  SIZES,
   SPACING,
+  TYPOGRAPHY,
 } from '../constants/theme';
+import Text from '../components/AppText';
+import {
+  EmptyState,
+  ErrorState,
+  LoadingState,
+} from '../components/ScreenState';
 
 
 export default function ChurchDetailsScreen({
@@ -314,98 +325,45 @@ export default function ChurchDetailsScreen({
     !church
   ) {
     return (
-      <View
-        style={
-          styles.stateContainer
-        }
-      >
-        <ActivityIndicator
-          size="large"
-          color={
-            COLORS.primary
-          }
+      <View style={styles.stateContainer}>
+        <LoadingState
+          label="Carregando igreja..."
+          cards={3}
         />
-
-        <Text
-          style={
-            styles.stateText
-          }
-        >
-          Carregando igreja...
-        </Text>
       </View>
     );
   }
 
-
-  if (
-    error &&
-    !church
-  ) {
+  if (error && !church) {
     return (
-      <View
-        style={
-          styles.stateContainer
-        }
-      >
-        <Ionicons
-          name="alert-circle-outline"
-          size={50}
-          color={
-            COLORS.primary
-          }
-        />
-
-        <Text
-          style={
-            styles.errorTitle
-          }
-        >
-          Igreja indisponível
-        </Text>
-
-        <Text
-          style={
-            styles.stateText
-          }
-        >
-          {error}
-        </Text>
-
-        <Pressable
-          onPress={() => {
+      <View style={styles.stateContainer}>
+        <ErrorState
+          icon="alert-circle-outline"
+          title="Igreja indisponível"
+          message={error}
+          onRetry={() => {
             setLoading(true);
 
             loadData({
               ignoreCache: true,
             });
           }}
-          style={({
-            pressed,
-          }) => [
-            styles.retryButton,
-
-            pressed &&
-              styles.pressed,
-          ]}
-        >
-          <Text
-            style={
-              styles.retryButtonText
-            }
-          >
-            Tentar novamente
-          </Text>
-        </Pressable>
+        />
       </View>
     );
   }
 
-
   if (!church) {
-    return null;
+    return (
+      <View style={styles.stateContainer}>
+        <EmptyState
+          icon="business-outline"
+          title="Igreja não encontrada"
+          message="Não foi possível localizar as informações desta igreja."
+        />
+      </View>
+    );
   }
-
 
   return (
     <ScrollView
@@ -439,7 +397,9 @@ export default function ChurchDetailsScreen({
         <Image
           source={{
             uri:
-              church.imagem_url,
+              mediaUrl(
+                church.imagem_url
+              ),
           }}
           resizeMode="contain"
           accessibilityLabel={
@@ -550,6 +510,8 @@ export default function ChurchDetailsScreen({
           onPress={
             openMap
           }
+          accessibilityRole="button"
+          accessibilityLabel={`Abrir rota até ${church.nome}`}
           style={({
             pressed,
           }) => [
@@ -581,6 +543,8 @@ export default function ChurchDetailsScreen({
             onPress={
               openPhone
             }
+            accessibilityRole="button"
+            accessibilityLabel={`Ligar para ${church.nome}`}
             style={({
               pressed,
             }) => [
@@ -616,6 +580,8 @@ export default function ChurchDetailsScreen({
                   .whatsapp_url
               )
             }
+            accessibilityRole="link"
+            accessibilityLabel={`Abrir WhatsApp de ${church.nome}`}
             style={({
               pressed,
             }) => [
@@ -651,6 +617,8 @@ export default function ChurchDetailsScreen({
                   .instagram_url
               )
             }
+            accessibilityRole="link"
+            accessibilityLabel={`Abrir Instagram de ${church.nome}`}
             style={({
               pressed,
             }) => [
@@ -795,28 +763,12 @@ export default function ChurchDetailsScreen({
 
         {!celebrationsError &&
         celebrations.length === 0 ? (
-          <View
-            style={
-              styles.empty
-            }
-          >
-            <Ionicons
-              name="time-outline"
-              size={34}
-              color={
-                COLORS.textMuted
-              }
-            />
-
-            <Text
-              style={
-                styles.emptyText
-              }
-            >
-              Nenhuma celebração
-              cadastrada para esta igreja.
-            </Text>
-          </View>
+          <EmptyState
+            icon="time-outline"
+            title="Sem celebrações"
+            message="Nenhuma celebração cadastrada para esta igreja."
+            compact
+          />
         ) : null}
 
         {celebrations.map(
@@ -862,7 +814,7 @@ const styles = StyleSheet.create({
 
   coverImage: {
     width: '100%',
-    borderRadius: 18,
+    borderRadius: RADIUS.md,
     backgroundColor:
       COLORS.surface,
   },
@@ -872,7 +824,7 @@ const styles = StyleSheet.create({
     height: 220,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 18,
+    borderRadius: RADIUS.md,
     backgroundColor:
       COLORS.surface,
   },
@@ -893,15 +845,8 @@ const styles = StyleSheet.create({
   },
 
   name: {
-    marginTop:
-      SPACING.xs,
-
-    color:
-      COLORS.text,
-
-    fontSize: 27,
-    fontWeight: '900',
-    lineHeight: 34,
+    marginTop: SPACING.xs,
+    ...TYPOGRAPHY.screenTitle,
   },
 
   addressRow: {
@@ -931,6 +876,7 @@ const styles = StyleSheet.create({
 
   actionButton: {
     minWidth: 105,
+    minHeight: SIZES.touchTarget,
     flexGrow: 1,
     alignItems: 'center',
     justifyContent: 'center',
@@ -940,9 +886,10 @@ const styles = StyleSheet.create({
     borderColor:
       COLORS.border,
 
-    borderRadius: 14,
+    borderRadius: RADIUS.md,
     backgroundColor:
       COLORS.surface,
+    ...SHADOWS.soft,
   },
 
   actionText: {
@@ -961,12 +908,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     marginBottom:
       SPACING.md,
-
-    color:
-      COLORS.text,
-
-    fontSize: 20,
-    fontWeight: '900',
+    ...TYPOGRAPHY.sectionTitle,
   },
 
   sectionDescription: {
@@ -991,9 +933,10 @@ const styles = StyleSheet.create({
     borderColor:
       COLORS.border,
 
-    borderRadius: 14,
+    borderRadius: RADIUS.md,
     backgroundColor:
       COLORS.surface,
+    ...SHADOWS.soft,
   },
 
   aboutText: {
@@ -1009,7 +952,7 @@ const styles = StyleSheet.create({
     padding:
       SPACING.xl,
 
-    borderRadius: 14,
+    borderRadius: RADIUS.md,
     backgroundColor:
       COLORS.surface,
   },
@@ -1034,7 +977,7 @@ const styles = StyleSheet.create({
     borderColor:
       COLORS.border,
 
-    borderRadius: 14,
+    borderRadius: RADIUS.md,
     backgroundColor:
       COLORS.surface,
   },
@@ -1091,14 +1034,14 @@ const styles = StyleSheet.create({
     paddingVertical:
       SPACING.md,
 
-    borderRadius: 12,
+    borderRadius: RADIUS.sm,
     backgroundColor:
       COLORS.primary,
   },
 
   retryButtonText: {
     color:
-      COLORS.surface,
+      COLORS.onPrimary,
 
     fontWeight: '800',
   },

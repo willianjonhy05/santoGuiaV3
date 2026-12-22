@@ -2,17 +2,20 @@ import {
   Image,
   Pressable,
   StyleSheet,
-  Text,
   View,
 } from 'react-native';
 
 import Ionicons from '@expo/vector-icons/Ionicons';
 
+import { mediaUrl } from '../config/api';
+
 import {
   COLORS,
   RADIUS,
+  SHADOWS,
   SPACING,
 } from '../constants/theme';
+import Text from './AppText';
 
 function formatDistance(distanceKm) {
   if (
@@ -63,7 +66,7 @@ export default function ChurchCardMini({
         {church.imagem_url ? (
           <Image
             source={{
-              uri: church.imagem_url,
+              uri: mediaUrl(church.imagem_url),
             }}
             resizeMode="cover"
             accessibilityLabel={
@@ -189,6 +192,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border,
     borderRadius: RADIUS.md,
     backgroundColor: COLORS.surface,
+    ...SHADOWS.card,
   },
 
   cardPressed: {
@@ -220,13 +224,13 @@ const styles = StyleSheet.create({
     top: SPACING.sm,
     right: SPACING.sm,
     zIndex: 2,
-    width: 42,
-    height: 42,
+    width: 44,
+    height: 44,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
     borderColor: COLORS.border,
-    borderRadius: 21,
+    borderRadius: RADIUS.full,
     backgroundColor: COLORS.surface,
   },
 
@@ -250,7 +254,7 @@ const styles = StyleSheet.create({
   },
 
   type: {
-    color: COLORS.primary,
+    color: COLORS.primaryLight,
     fontSize: 11,
     fontWeight: '800',
     textTransform: 'uppercase',

@@ -1,8 +1,10 @@
 import AsyncStorage from
   '@react-native-async-storage/async-storage';
 
+import { API_BASE_URL } from '../config/api';
+
 const CHURCH_MAP_API_URL =
-  'https://api.missaemteresina.com.br/api/mapa/';
+  `${API_BASE_URL}/mapa/`;
 
 const REQUEST_TIMEOUT = 15000;
 

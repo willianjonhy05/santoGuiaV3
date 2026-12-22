@@ -1,7 +1,6 @@
 import {
   ScrollView,
   StyleSheet,
-  Text,
   View,
 } from 'react-native';
 
@@ -10,12 +9,16 @@ import {
   PRAYERS,
 } from '../data/prayers';
 
+import Text from '../components/AppText';
+import { EmptyState } from '../components/ScreenState';
+
 import {
   COLORS,
   RADIUS,
+  SHADOWS,
   SPACING,
+  TYPOGRAPHY,
 } from '../constants/theme';
-
 
 export default function
 PrayerDetailScreen({
@@ -33,22 +36,17 @@ PrayerDetailScreen({
     PRAYERS[0] ||
     null;
 
-
   if (!prayer) {
     return (
       <View style={styles.empty}>
-        <Text style={styles.emptyTitle}>
-          Oração não encontrada
-        </Text>
-
-        <Text style={styles.emptyText}>
-          Não foi possível localizar
-          o texto desta oração.
-        </Text>
+        <EmptyState
+          icon="book-outline"
+          title="Oração não encontrada"
+          message="Não foi possível localizar o texto desta oração."
+        />
       </View>
     );
   }
-
 
   return (
     <ScrollView
@@ -90,41 +88,28 @@ PrayerDetailScreen({
   );
 }
 
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor:
-      COLORS.background,
+    backgroundColor: COLORS.background,
   },
 
   scrollContent: {
-    padding:
-      SPACING.md,
-
-    paddingBottom:
-      SPACING.xl * 2,
+    padding: SPACING.md,
+    paddingBottom: SPACING.xl * 2,
   },
 
   card: {
-    padding:
-      SPACING.lg,
-
-    borderRadius:
-      RADIUS.lg,
-
-    backgroundColor:
-      COLORS.surface,
-
+    padding: SPACING.lg,
+    borderRadius: RADIUS.lg,
+    backgroundColor: COLORS.surface,
     borderWidth: 1,
-    borderColor:
-      COLORS.border,
+    borderColor: COLORS.border,
+    ...SHADOWS.card,
   },
 
   title: {
-    color:
-      COLORS.primary,
-
+    color: COLORS.primary,
     fontSize: 28,
     fontWeight: '900',
     lineHeight: 35,
@@ -132,29 +117,24 @@ const styles = StyleSheet.create({
   },
 
   description: {
-    marginTop:
-      SPACING.sm,
-
-    color:
-      COLORS.textMuted,
-
+    marginTop: SPACING.sm,
+    color: COLORS.textMuted,
     fontSize: 14,
+    lineHeight: 21,
     textAlign: 'center',
   },
 
   divider: {
-    height: 1,
-    marginVertical:
-      SPACING.lg,
-
-    backgroundColor:
-      COLORS.border,
+    width: 48,
+    height: 3,
+    alignSelf: 'center',
+    marginVertical: SPACING.lg,
+    borderRadius: RADIUS.full,
+    backgroundColor: COLORS.accent,
   },
 
   prayerText: {
-    color:
-      COLORS.text,
-
+    color: COLORS.text,
     fontSize: 18,
     lineHeight: 30,
     textAlign: 'center',
@@ -162,31 +142,8 @@ const styles = StyleSheet.create({
 
   empty: {
     flex: 1,
-    alignItems: 'center',
     justifyContent: 'center',
-    padding:
-      SPACING.xl,
-
-    backgroundColor:
-      COLORS.background,
-  },
-
-  emptyTitle: {
-    color:
-      COLORS.text,
-
-    fontSize: 19,
-    fontWeight: '800',
-  },
-
-  emptyText: {
-    marginTop:
-      SPACING.sm,
-
-    color:
-      COLORS.textMuted,
-
-    fontSize: 14,
-    textAlign: 'center',
+    padding: SPACING.xl,
+    backgroundColor: COLORS.background,
   },
 });

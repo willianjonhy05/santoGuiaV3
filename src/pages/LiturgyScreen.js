@@ -1,10 +1,10 @@
-import { useMemo, useState } from 'react';
 import {
-  ActivityIndicator,
+  useMemo,
+  useState } from 'react';
+import {
   Pressable,
   ScrollView,
   StyleSheet,
-  Text,
   View,
 } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
@@ -17,7 +17,20 @@ import {
   formatDateLong,
   getLocalDateString,
 } from '../utils/date';
-import { COLORS, RADIUS, SPACING } from '../constants/theme';
+import {
+  COLORS,
+  LITURGY_COLORS,
+  RADIUS,
+  SHADOWS,
+  SPACING,
+  TYPOGRAPHY,
+} from '../constants/theme';
+import Text from '../components/AppText';
+import {
+  EmptyState,
+  ErrorState,
+  LoadingState,
+} from '../components/ScreenState';
 
 LocaleConfig.locales['pt-br'] = {
   monthNames: [
@@ -62,14 +75,6 @@ LocaleConfig.locales['pt-br'] = {
 };
 LocaleConfig.defaultLocale = 'pt-br';
 
-const LITURGICAL_COLORS = {
-  Verde: '#2E7D32',
-  Vermelho: '#B3261E',
-  Roxo: '#6A1B9A',
-  Rosa: '#C95C8B',
-  Branco: '#F2EBDD',
-};
-
 function normalizeItems(items) {
   return Array.isArray(items) ? items : [];
 }
@@ -85,14 +90,14 @@ export default function LiturgyScreen() {
       [selectedDate]: {
         selected: true,
         selectedColor: COLORS.primary,
-        selectedTextColor: COLORS.surface,
+        selectedTextColor: COLORS.onPrimary,
       },
     }),
     [selectedDate]
   );
 
   const liturgicalColor =
-    LITURGICAL_COLORS[liturgy?.cor] ?? COLORS.textMuted;
+    LITURGY_COLORS[liturgy?.cor] ?? COLORS.textMuted;
   const whiteBadge = liturgy?.cor === 'Branco';
 
   function renderReadings(defaultTitle, items) {
@@ -148,6 +153,9 @@ export default function LiturgyScreen() {
           <Pressable
             style={styles.dateButton}
             onPress={() => setCalendarVisible((visible) => !visible)}
+            accessibilityRole="button"
+            accessibilityLabel="Selecionar data da liturgia"
+            accessibilityState={{ expanded: calendarVisible }}
           >
             <Ionicons name="calendar-outline" size={21} color={COLORS.primary} />
             <Text style={styles.dateButtonText}>{formatDateLong(selectedDate)}</Text>
@@ -159,7 +167,12 @@ export default function LiturgyScreen() {
           </Pressable>
 
           {selectedDate !== today ? (
-            <Pressable style={styles.todayButton} onPress={() => setSelectedDate(today)}>
+            <Pressable
+              style={styles.todayButton}
+              onPress={() => setSelectedDate(today)}
+              accessibilityRole="button"
+              accessibilityLabel="Voltar para a liturgia de hoje"
+            >
               <Text style={styles.todayButtonText}>Hoje</Text>
             </Pressable>
           ) : null}
@@ -181,10 +194,10 @@ export default function LiturgyScreen() {
                 calendarBackground: COLORS.surface,
                 textSectionTitleColor: COLORS.textMuted,
                 selectedDayBackgroundColor: COLORS.primary,
-                selectedDayTextColor: COLORS.surface,
+                selectedDayTextColor: COLORS.onPrimary,
                 todayTextColor: COLORS.primary,
                 dayTextColor: COLORS.text,
-                textDisabledColor: '#B9B2AA',
+                textDisabledColor: COLORS.borderStrong,
                 arrowColor: COLORS.primary,
                 monthTextColor: COLORS.text,
                 textMonthFontWeight: '900',
@@ -195,21 +208,27 @@ export default function LiturgyScreen() {
         ) : null}
 
         {loading ? (
-          <View style={styles.stateCard}>
-            <ActivityIndicator size="large" color={COLORS.primary} />
-            <Text style={styles.stateText}>Carregando a liturgia...</Text>
-          </View>
+          <LoadingState
+            label="Carregando a liturgia..."
+            cards={3}
+          />
         ) : null}
 
         {!loading && error ? (
-          <View style={styles.stateCard}>
-            <Ionicons name="cloud-offline-outline" size={38} color={COLORS.primary} />
-            <Text style={styles.errorTitle}>Não foi possível carregar</Text>
-            <Text style={styles.stateText}>{error.message}</Text>
-            <View style={styles.retryButton}>
-              <CustomButton title="Tentar novamente" onPress={retry} />
-            </View>
-          </View>
+          <ErrorState
+            icon="cloud-offline-outline"
+            title="Não foi possível carregar"
+            message={error.message}
+            onRetry={retry}
+          />
+        ) : null}
+
+        {!loading && !error && !liturgy ? (
+          <EmptyState
+            icon="book-outline"
+            title="Liturgia não encontrada"
+            message="Não há informações litúrgicas para esta data. Tente escolher outro dia."
+          />
         ) : null}
 
         {!loading && liturgy ? (
@@ -308,15 +327,13 @@ const styles = StyleSheet.create({
   },
   pageTitle: {
     marginTop: SPACING.xs,
-    color: COLORS.text,
+    ...TYPOGRAPHY.screenTitle,
     fontSize: 30,
-    fontWeight: '900',
   },
   pageSubtitle: {
     marginTop: SPACING.sm,
+    ...TYPOGRAPHY.body,
     color: COLORS.textMuted,
-    fontSize: 15,
-    lineHeight: 22,
   },
   dateActions: {
     flexDirection: 'row',
@@ -350,7 +367,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.primary,
   },
   todayButtonText: {
-    color: COLORS.surface,
+    color: COLORS.onPrimary,
     fontSize: 14,
     fontWeight: '900',
   },
@@ -397,6 +414,7 @@ const styles = StyleSheet.create({
     marginBottom: SPACING.md,
     borderRadius: RADIUS.md,
     backgroundColor: COLORS.primary,
+    ...SHADOWS.card,
   },
   summaryHeader: {
     flexDirection: 'row',
@@ -407,13 +425,13 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   summaryDate: {
-    color: '#F1DCA9',
+    color: COLORS.goldSoft,
     fontSize: 13,
     fontWeight: '800',
   },
   summaryTitle: {
     marginTop: SPACING.xs,
-    color: COLORS.surface,
+    color: COLORS.onPrimary,
     fontSize: 20,
     fontWeight: '900',
     lineHeight: 27,
@@ -423,14 +441,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: SPACING.sm,
     paddingVertical: 7,
-    borderRadius: 999,
+    borderRadius: RADIUS.full,
   },
   whiteBadge: {
     borderWidth: 1,
-    borderColor: '#D9CCB5',
+    borderColor: COLORS.borderStrong,
   },
   colorBadgeText: {
-    color: '#FFFFFF',
+    color: COLORS.onPrimary,
     fontSize: 12,
     fontWeight: '900',
   },

@@ -2,7 +2,6 @@ import {
   Alert,
   Pressable,
   StyleSheet,
-  Text,
   View,
 } from 'react-native';
 
@@ -15,8 +14,11 @@ import Ionicons from
 
 import {
   COLORS,
+  RADIUS,
+  SHADOWS,
   SPACING,
 } from '../constants/theme';
+import Text from './AppText';
 
 function formatDistance(distanceKm) {
   const parsedDistance =
@@ -277,9 +279,10 @@ const styles = StyleSheet.create({
     padding: SPACING.md,
     borderWidth: 1,
     borderColor: COLORS.border,
-    borderRadius: 18,
+    borderRadius: RADIUS.md,
     backgroundColor:
       COLORS.surface,
+    ...SHADOWS.soft,
   },
 
   cardSelected: {
@@ -298,7 +301,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: SPACING.sm,
-    borderRadius: 13,
+    borderRadius: RADIUS.md,
     backgroundColor:
       `${COLORS.primary}12`,
   },
@@ -350,7 +353,7 @@ const styles = StyleSheet.create({
       SPACING.sm,
     paddingVertical:
       SPACING.sm,
-    borderRadius: 10,
+    borderRadius: RADIUS.full,
     backgroundColor:
       COLORS.primary,
   },
@@ -360,7 +363,7 @@ const styles = StyleSheet.create({
   },
 
   detailsButtonText: {
-    color: COLORS.surface,
+    color: COLORS.onPrimary,
     fontSize: 12,
     fontWeight: '800',
   },
