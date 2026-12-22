@@ -98,7 +98,7 @@ export default function ProfileScreen({
         <Text style={styles.subtitle}>
           Configurações, informações e
           outros recursos do aplicativo
-          Santo Guia.
+          Missa em Teresina.
         </Text>
 
         <Text style={styles.version}>
@@ -190,7 +190,7 @@ export default function ProfileScreen({
         </View>
         <View style={styles.socialSection}>
           <Text style={styles.sectionTitle}>
-            Acompanhe o Santo Guia
+            Acompanhe o Missa em Teresina
           </Text>
 
           <Text

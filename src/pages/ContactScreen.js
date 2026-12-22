@@ -146,7 +146,7 @@ export default function ContactScreen({ navigation }) {
         showsVerticalScrollIndicator={false}
       >
         <Text style={styles.title}>
-          Fale com o SantoGuia
+          Fale com o Missa em Teresina
         </Text>
 
         <Text style={styles.subtitle}>

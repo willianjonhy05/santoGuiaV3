@@ -974,7 +974,7 @@ const OpenStreetMapView =
             cacheEnabled
             cacheMode="LOAD_DEFAULT"
             applicationNameForUserAgent={
-              'SantoGuia/1.0'
+              'MissaEmTeresina/1.0'
             }
             mixedContentMode="never"
             allowFileAccess={false}

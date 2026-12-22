@@ -299,7 +299,7 @@ export default function HomeScreen({
             )}
             style={styles.logo}
             resizeMode="contain"
-            accessibilityLabel="SantoGuia"
+            accessibilityLabel="Missa em Teresina"
           />
         </View>
 

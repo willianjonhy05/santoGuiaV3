@@ -1,5 +1,5 @@
 /**
- * Design tokens do Santo Guia / Missa em Teresina.
+ * Design tokens do Missa em Teresina.
  *
  * Identidade baseada no site missaemteresina.com.br:
  * azul-noite (#0C2036), azul (#1E3A5F), dourado (#D4A72C),
