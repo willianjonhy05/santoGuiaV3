@@ -258,6 +258,37 @@ export default function ProfileScreen({
             )}
           </View>
         </View>
+
+        <Pressable
+          onPress={() =>
+            openSocialLink(
+              'https://primeiraclasse.dev.br'
+            )
+          }
+          accessibilityRole="link"
+          accessibilityLabel={
+            'Desenvolvido pela Primeira Classe. ' +
+            'Abrir o site primeiraclasse.dev.br'
+          }
+          style={({ pressed }) => [
+            styles.credit,
+
+            pressed &&
+            styles.creditPressed,
+          ]}
+        >
+          <Text style={styles.creditText}>
+            Desenvolvido pela{' '}
+            <Text style={styles.creditName}>
+              Primeira Classe
+            </Text>
+          </Text>
+
+          <Text style={styles.creditSubtext}>
+            Desenvolvimento de Sistemas ·
+            primeiraclasse.dev.br
+          </Text>
+        </Pressable>
       </ScrollView>
     </ScreenContainer>
   );
@@ -343,5 +374,39 @@ const styles = StyleSheet.create({
     marginTop: SPACING.sm,
     ...TYPOGRAPHY.caption,
     fontWeight: '600',
+  },
+
+  credit: {
+    minHeight: 56,
+    marginTop: SPACING.xl,
+    paddingVertical: SPACING.sm,
+    paddingHorizontal: SPACING.md,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderTopWidth: 1,
+    borderTopColor: COLORS.border,
+  },
+
+  creditPressed: {
+    opacity: 0.7,
+  },
+
+  creditText: {
+    color: COLORS.textMuted,
+    fontSize: 14,
+    textAlign: 'center',
+  },
+
+  creditName: {
+    color: COLORS.goldDark,
+    fontSize: 14,
+    fontWeight: '700',
+  },
+
+  creditSubtext: {
+    marginTop: SPACING.xs,
+    color: COLORS.textMuted,
+    fontSize: 12,
+    textAlign: 'center',
   },
 });
